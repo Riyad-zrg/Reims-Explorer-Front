@@ -96,7 +96,7 @@ header{
 }
 
 
-.navigation .login{
+header .login button{
   width: 130px;
   height: 50px;
   background-color: transparent;
@@ -111,7 +111,7 @@ header{
   transition: 0.5s ;
 }
 
-.navigation .login:hover{
+header .login button:hover{
   background-color: #ffffff;
   color: #000000;
 }
