@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import colorVariants from "../data/colorProfileCard";
 
 /**
  * ProfileCard component
@@ -10,12 +11,18 @@ import PropTypes from "prop-types";
  * @returns {JSX.Element} ProfileCard component
  */
 function ProfileCard({ number, unit = null, text, color }) {
+  const colorClass = colorVariants[color] || colorVariants.blue; // Default to blue if color not found
+
   return (
-    <div className="block max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700 ">
-      <h5 className="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+    <div
+      className={`block max-w-sm p-6 ${colorClass.bg} ${colorClass.border} rounded-lg shadow-sm`}
+    >
+      <h4
+        className={`mb-2 text-4xl text-center font-bold tracking-tight ${colorClass.text}`}
+      >
         {number} {unit}
-      </h5>
-      <p className="font-normal text-gray-700 dark:text-gray-400">{text}</p>
+      </h4>
+      <p className={`font-normal ${colorClass.text}`}>{text}</p>
     </div>
   );
 }

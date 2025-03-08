@@ -7,7 +7,7 @@ import ProfileCard from "../components/ProfileCard.jsx";
 function ComponentPreview() {
   return (
     <div className="flex justify-center items-center min-h-screen">
-      <ProfileCard number={45} text="Utilisateurs actifs" color="blue" />
+      <ProfileCard number={45} text="Utilisateurs actifs" color="amber" />
     </div>
   );
 }
