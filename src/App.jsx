@@ -1,4 +1,4 @@
-import ComponentPreview from "./views/ComponentPreview.jsx";
+import Router from "./components/Router.jsx";
 
 /**
  * Application component
@@ -7,7 +7,7 @@ import ComponentPreview from "./views/ComponentPreview.jsx";
 function App() {
   return (
     <div className="app">
-      <ComponentPreview />
+      <Router />
     </div>
   );
 }
