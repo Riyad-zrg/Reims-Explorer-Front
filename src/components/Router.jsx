@@ -1,4 +1,5 @@
 import { Route, Switch } from "wouter";
+import ComponentPreview from "../views/ComponentPreview.jsx";
 
 /**
  * Create a Router component
@@ -7,7 +8,7 @@ import { Route, Switch } from "wouter";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={} />
+      <Route path="/test" component={ComponentPreview} />
     </Switch>
   );
 }
