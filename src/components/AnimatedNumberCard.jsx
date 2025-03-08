@@ -1,17 +1,17 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
-import colorVariants from "../data/colorProfileCard";
+import colorVariants from "../data/colorAnimatedNumberCard";
 
 /**
- * ProfileCard component
+ * AnimatedNumberCard component
  * @param {Object} props props component's customisable properties
  * @param {number} props.number number of the card
  * @param {string} props.unit unit of the number
  * @param {string} props.text text of the card
  * @param {string} props.color color of the card
- * @returns {JSX.Element} ProfileCard component
+ * @returns {JSX.Element} AnimatedNumberCard component
  */
-function ProfileCard({ number, unit = null, text, color }) {
+function AnimatedNumberCard({ number, unit = null, text, color }) {
   const colorClass = colorVariants[color] || colorVariants.blue; // Default to blue if color not found
   const [currentNumber, setCurrentNumber] = useState(0);
 
@@ -49,11 +49,11 @@ function ProfileCard({ number, unit = null, text, color }) {
   );
 }
 
-ProfileCard.propTypes = {
+AnimatedNumberCard.propTypes = {
   number: PropTypes.number.isRequired,
   unit: PropTypes.string,
   text: PropTypes.string.isRequired,
   color: PropTypes.string.isRequired,
 };
 
-export default ProfileCard;
+export default AnimatedNumberCard;

@@ -1,4 +1,4 @@
-import ProfileCard from "../components/ProfileCard.jsx";
+import AnimatedNumberCard from "../components/AnimatedNumberCard.jsx";
 
 /**
  * View for component preview
@@ -7,7 +7,11 @@ import ProfileCard from "../components/ProfileCard.jsx";
 function ComponentPreview() {
   return (
     <div className="flex justify-center items-center min-h-screen">
-      <ProfileCard number={45} text="Utilisateurs actifs" color="amber" />
+      <AnimatedNumberCard
+        number={45}
+        text="Utilisateurs actifs"
+        color="amber"
+      />
     </div>
   );
 }
