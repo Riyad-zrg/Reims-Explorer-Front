@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+
 /**
  * ProfileCard component
  * @param {Object} props props component's customisable properties
@@ -17,5 +19,12 @@ function ProfileCard({ number, unit = null, text, color }) {
     </div>
   );
 }
+
+ProfileCard.propTypes = {
+  number: PropTypes.number.isRequired,
+  unit: PropTypes.string,
+  text: PropTypes.string.isRequired,
+  color: PropTypes.string.isRequired,
+};
 
 export default ProfileCard;
