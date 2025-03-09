@@ -1,3 +1,5 @@
+import "../assets/css/Hero.css";
+
 /**
  *
  */
