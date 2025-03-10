@@ -1,4 +1,8 @@
 body{
+    background-color: #111827;
+}
+
+.page1{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -105,3 +109,26 @@ header .login button:hover{
     background-color: #ffffff;
     color: #000000;
 }
+
+.intro-text {
+    text-align: center;
+    padding: 50px 100px 50px 100px;
+}
+
+.intro-text h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.stats-cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 50px ;
+}
+
+
+
+
