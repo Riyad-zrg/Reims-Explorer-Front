@@ -1,0 +1,33 @@
+import { useState } from "react";
+import "../assets/css/Navbar.css";
+
+/**
+ *
+ */
+export default function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <header>
+      <h2 className="logo">
+        <img src="/src/assets/img/logo.png" alt="logo" />
+      </h2>
+
+      <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)}>
+        ☰
+      </button>
+
+      <nav className={`navigation ${isOpen ? "open" : ""}`}>
+        <a href="#">Profil</a>
+        <a href="#">Expeditions</a>
+        <a href="#">Notifications</a>
+        <a href="#">Map</a>
+        <a href="#">Paramètre</a>
+      </nav>
+
+      <div className="login">
+        <button>Login</button>
+      </div>
+    </header>
+  );
+}
