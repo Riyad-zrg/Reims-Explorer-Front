@@ -17,20 +17,21 @@ header{
     top:0;
     left:0;
     width: 100%;
-    padding: 20px 100px;
+    padding: 0 20px;
     background-color: rgba(0, 0, 0, 50%);
-    color: #ffffff;
     display: flex;
     justify-content: space-between;
     align-items: center;
     z-index: 99;
     backdrop-filter: blur(5px);
+
 }
 
-.logo{
-    font-size: 2em;
-    color: #ffffff;
+.logo img{
     user-select: none;
+    width: 100px;
+    height: auto;
+
 }
 
 .navigation a{
@@ -76,12 +77,15 @@ header{
     text-decoration: none;
     display: inline-block;
     color: #ffffff;
-    font-size: 24px;
-    border: 2px solid #ffffff;
+    font-size: 27px;
+    border: 3.5px solid #ffffff;
     padding: 14px 70px;
     border-radius: 50px;
     margin-top: 20px;
     transition: 0.5s ;
+    font-weight: bold;
+    backdrop-filter: blur(1px);
+
 
 }
 .content a:hover {
@@ -94,12 +98,12 @@ header .login button{
     width: 130px;
     height: 50px;
     background-color: transparent;
-    border: 2px solid #ffffff;
+    border: 3.5px solid #5947de;
     outline: none;
     border-radius: 6px;
     cursor: pointer;
     font-size: 1.1em;
-    color: #ffffff;
+    color: #5947de;
     font-weight: 500;
     margin-left: 40px;
     transition: 0.5s ;
@@ -116,9 +120,15 @@ header .login button:hover{
 }
 
 .intro-text h2 {
-    font-size: 2rem;
-    font-weight: bold;
+    font-size: 20px;
+    text-align: center;
     color: #ffffff;
+}
+
+.large-text {
+    font-size: 40px;
+    font-weight: bold;
+    color : #5947de;
 }
 
 .stats-cards {

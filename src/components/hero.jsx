@@ -9,7 +9,9 @@ export default function Hero() {
     <div className="hero">
       <div className="page1">
         <header>
-          <h2 className="logo">Logo</h2>
+          <h2 className="logo">
+            <img src="/src/assets/img/logo.png" alt="logo" />
+          </h2>
           <nav className="navigation">
             <a href="#">Profil</a>
             <a href="#">Expeditions</a>
@@ -29,7 +31,8 @@ export default function Hero() {
       <div className="stats">
         <div className="intro-text">
           <h2>
-            Explorer Reims, <br/>c'est plonger au cœur d'une ville riche en histoire,
+            <span className="large-text">Explorer Reims</span><br />
+            c'est plonger au cœur d'une ville riche en histoire,
             en saveurs et en découvertes inoubliables.
           </h2>
         </div>
