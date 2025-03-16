@@ -136,14 +136,15 @@ header .login button:hover{
         flex-direction: row;
         margin-left: auto;
         gap: 0;
-        font-size: 1em;
+        font-size: 1.4em;
 
     }
 
 
     .login{
         margin-left: auto;
-        font-size: 1.1em;
+        font-size: 1.4em;
+
     }
 
 
