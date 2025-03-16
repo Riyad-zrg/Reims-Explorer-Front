@@ -16,17 +16,18 @@ export default function Navbar() {
       <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)}>
         ☰
       </button>
+      <div className={`menu ${isOpen ? "open" : ""}`}>
+        <nav className="navigation">
+          <a href="#">Profil</a>
+          <a href="#">Expeditions</a>
+          <a href="#">Notifications</a>
+          <a href="#">Map</a>
+          <a href="#">Paramètre</a>
+        </nav>
 
-      <nav className={`navigation ${isOpen ? "open" : ""}`}>
-        <a href="#">Profil</a>
-        <a href="#">Expeditions</a>
-        <a href="#">Notifications</a>
-        <a href="#">Map</a>
-        <a href="#">Paramètre</a>
-      </nav>
-
-      <div className="login">
-        <button>Login</button>
+        <div className="login">
+          <button>Login</button>
+        </div>
       </div>
     </header>
   );
