@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "../assets/css/Navbar.css";
 
 /**
@@ -6,6 +6,20 @@ import "../assets/css/Navbar.css";
  */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    /**
+     *
+     */
+    function handleResize() {
+      if (window.innerWidth >= 1024) {
+        setIsOpen(false);
+      }
+    }
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <header>
