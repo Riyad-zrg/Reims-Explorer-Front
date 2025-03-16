@@ -1,4 +1,5 @@
 import "/src/assets/css/Expedition.css";
+import Map from "./Map.jsx";
 
 /**
  *
@@ -7,6 +8,7 @@ export default function Expedition() {
   return (
     <div className="expedition-page">
       <div className="content">
+        <Map />
         <div className="title">
           <h1 className="text-center text-dark">Direction</h1>
         </div>
@@ -16,6 +18,12 @@ export default function Expedition() {
         <div className="steps">
           <div className="step">
             <div className="icon">
+              <div className="filled-circle">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/128/5870/5870675.png"
+                  alt="Point Icon"
+                />
+              </div>
               <div className="circle">
                 <img
                   src="https://cdn-icons-png.flaticon.com/128/808/808569.png"
@@ -143,6 +151,12 @@ export default function Expedition() {
                 <img
                   src="https://cdn-icons-png.flaticon.com/128/684/684908.png"
                   alt="Location Pin Icon"
+                />
+              </div>
+              <div className="filled-circle">
+                <img
+                  src="https://cdn-icons-png.flaticon.com/128/5870/5870675.png"
+                  alt="Point Icon"
                 />
               </div>
             </div>
