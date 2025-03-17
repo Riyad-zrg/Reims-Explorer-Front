@@ -7,8 +7,8 @@ import Map from "./Map.jsx";
 export default function Expedition() {
   return (
     <div className="expedition-page">
+      <Map />
       <div className="content">
-        <Map />
         <div className="title">
           <h1 className="text-center text-dark">Direction</h1>
         </div>
