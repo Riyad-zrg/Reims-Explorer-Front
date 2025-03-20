@@ -1,0 +1,10 @@
+services:
+  sae410-dev:
+    build:
+      context: .
+      target: sae4_10_dev
+    volumes:
+      - .:/sae410-front
+    ports:
+      - "5173:5173"
+    restart: always
