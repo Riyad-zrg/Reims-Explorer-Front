@@ -2,13 +2,18 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 
 /**
  * Function to retrieve api explorations with optional URL parameters
- * @param {URLSearchParams} urlParams URL parameters for the request
+ * @param {URLSearchParams} [urlParams] URL parameters for the request
  * @returns {Promise<Response>} Json response
  */
 export default function fetchAllExplorations(urlParams) {
-  return fetch(`${BASE_URL}/explorations?${urlParams.toString()}`, {
-    method: "GET",
-  }).then((response) => {
+  return fetch(
+    urlParams
+      ? `${BASE_URL}/explorations?${urlParams.toString()}`
+      : `${BASE_URL}/explorations`,
+    {
+      method: "GET",
+    },
+  ).then((response) => {
     if (!response.ok) {
       throw new Error("Erreur lors de la récupération des explorations");
     }
