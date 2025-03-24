@@ -24,4 +24,21 @@ function ExplorationList({ explorations }) {
   );
 }
 
+ExplorationList.propTypes = {
+  explorations: PropTypes.arrayOf(
+    PropTypes.shape({
+      "@id": PropTypes.string.isRequired,
+      dateExplor: PropTypes.string.isRequired,
+      visiteur: PropTypes.string.isRequired,
+      enseigne: PropTypes.array.isRequired,
+      nbKm: PropTypes.number,
+      hDeb: PropTypes.number.isRequired,
+      hFin: PropTypes.number.isRequired,
+      nbPers: PropTypes.number.isRequired,
+      restauration: PropTypes.bool.isRequired,
+      PMR: PropTypes.bool.isRequired,
+    }),
+  ).isRequired,
+};
+
 export default ExplorationList;
