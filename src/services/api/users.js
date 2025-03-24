@@ -29,3 +29,21 @@ export function getUserDetails(id) {
     return response.json();
   });
 }
+
+/**
+ * Get current user information if logged in
+ * @returns {Promise<Response>|null} promise of user data if user is logged, else null
+ */
+export function getMe() {
+  return fetch(`${BASE_URL}/me`, {
+    credentials: "include", // Permet de transmettre les cookies de session
+  }).then((response) => {
+    if (response.status === 401) {
+      return null;
+    }
+    if (!response.ok && response.status !== 401) {
+      throw new Error("Erreur lors de la récupération des bookmarks");
+    }
+    return response.json();
+  });
+}
