@@ -32,11 +32,15 @@ import { fr } from "date-fns/locale";
  */
 function ExplorationItem({ exploration, index }) {
   const dateExplor = exploration.dateExplor
-    ? format(parseISO(exploration.dateExplor), "EEE dd MMM", { locale: fr })
+    ? format(parseISO(exploration.dateExplor), "EEE dd MMM yy", {
+        locale: fr,
+      })
     : "Date non définie";
 
+  // TODO: Add skeleton loader
+
   return (
-    <div className="flex justify-between items-center min-h-screen gap-3">
+    <div className="flex justify-between items-center gap-3">
       <div className="flex flex-row items-center gap-3">
         <FontAwesomeIcon icon={faMap} className="text-3xl" />
         <div className="flex flex-col">
@@ -59,7 +63,7 @@ function ExplorationItem({ exploration, index }) {
 
 ExplorationItem.propTypes = {
   exploration: PropTypes.shape({
-    id: PropTypes.string.isRequired,
+    "@id": PropTypes.string.isRequired,
     dateExplor: PropTypes.string.isRequired,
     visiteur: PropTypes.string.isRequired,
     enseigne: PropTypes.array.isRequired,
