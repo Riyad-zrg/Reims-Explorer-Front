@@ -15,3 +15,17 @@ export default function fetchAllUsers(urlParams) {
     return response.json();
   });
 }
+
+/**
+ * Function to retrieve user details
+ * @param {number} id user id
+ * @returns {Promise<Response>} Json response
+ */
+export function getUserDetails(id) {
+  return fetch(`${BASE_URL}/users/${id}`).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Erreur lors de la récupération du user ${id}`);
+    }
+    return response.json();
+  });
+}
