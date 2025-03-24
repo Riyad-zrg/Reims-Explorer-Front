@@ -1,17 +1,22 @@
-import AnimatedNumberCard from "../components/AnimatedNumberCard.jsx";
+import ExplorationItem from "../components/ExplorationItem.jsx";
+import { useEffect, useState } from "react";
+import { getExplorationDetails } from "../services/api/explorations.js";
 
 /**
  * View for component preview
  * @returns {JSX.Element} ComponentPreview
  */
 function ComponentPreview() {
+  const [exploration, setExploration] = useState({});
+
+  useEffect(() => {
+    getExplorationDetails(1).then(setExploration);
+    console.log(exploration);
+  }, [exploration, setExploration]);
+
   return (
     <div className="flex justify-center items-center min-h-screen">
-      <AnimatedNumberCard
-        number={45}
-        text="Utilisateurs actifs"
-        color="amber"
-      />
+      <ExplorationItem exploration={exploration} index={1} />
     </div>
   );
 }
