@@ -8,6 +8,8 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import PropTypes from "prop-types";
 import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
+import { useLocation } from "wouter";
+import { getId } from "../../services/api/explorations.js";
 
 /**
  * @typedef {Object} Exploration
@@ -31,6 +33,7 @@ import { fr } from "date-fns/locale";
  * @returns {JSXElement} ExplorationItem
  */
 function ExplorationItem({ exploration, index }) {
+  const [location, navigate] = useLocation();
   const dateExplor = exploration.dateExplor
     ? format(parseISO(exploration.dateExplor), "EEE dd MMM yy", {
         locale: fr,
@@ -56,7 +59,10 @@ function ExplorationItem({ exploration, index }) {
           </span>
         </div>
       </div>
-      <FontAwesomeIcon icon={faAngleRight} />
+      <FontAwesomeIcon
+        icon={faAngleRight}
+        onClick={() => navigate(`exploration/${getId(exploration["@id"])}`)}
+      />
     </div>
   );
 }
