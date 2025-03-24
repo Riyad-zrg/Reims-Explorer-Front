@@ -33,7 +33,7 @@ import { getId } from "../../services/api/explorations.js";
  * @returns {JSXElement} ExplorationItem
  */
 function ExplorationItem({ exploration, index }) {
-  const [location, navigate] = useLocation();
+  const [, navigate] = useLocation();
   const dateExplor = exploration.dateExplor
     ? format(parseISO(exploration.dateExplor), "EEE dd MMM yy", {
         locale: fr,
