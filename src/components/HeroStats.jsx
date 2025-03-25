@@ -1,5 +1,5 @@
-import ComponentPreview from "../views/ComponentPreview.jsx";
 import "../assets/css/Hero.css";
+import StatsCards from "./StatsCards.jsx";
 
 
 /**
@@ -16,7 +16,7 @@ export default function HeroStats() {
           découvertes inoubliables.
         </h2>
       </div>
-      <ComponentPreview />
+      <StatsCards />
     </div>
   );
 }
