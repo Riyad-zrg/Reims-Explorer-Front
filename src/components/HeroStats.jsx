@@ -10,9 +10,9 @@ export default function HeroStats() {
     <div className="stats">
       <div className="intro-text">
         <h2>
-          <span className="large-text">Explorer Reims</span>
+          <span className="large-text">Découvrir Reims</span>
           <br />
-          c'est plonger au cœur d'une ville riche en histoire, en saveurs et en
+          C'est plonger au cœur d'une ville riche en histoire, en saveurs et en
           découvertes inoubliables.
         </h2>
       </div>
