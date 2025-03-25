@@ -1,5 +1,6 @@
 import { Route, Switch } from "wouter";
 import ComponentPreview from "../views/ComponentPreview.jsx";
+import HeroView from "../views/HeroView.jsx";
 import { NotFound } from "../views/NotFound.jsx";
 import Explorations from "../views/Explorations.jsx";
 
@@ -11,6 +12,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/test" component={ComponentPreview} />
+      <Route path="/" component={HeroView} />
       <Route path="/exploration" component={Explorations} />
       <Route component={NotFound} />
     </Switch>
