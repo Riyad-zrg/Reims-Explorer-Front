@@ -1,37 +1,19 @@
-import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
+import { useContext } from "react";
+import { ThemeContext } from "../contexts/ThemeContext.jsx";
 
 /**
  * ThemeToggle component for toggling between light and dark mode
  * @returns {JSX.Element} ThemeToggle
  */
 export function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme) {
-      return savedTheme === "dark";
-    }
-    return (
-      window.matchMedia &&
-      window.matchMedia("(prefers-color-scheme: dark)").matches
-    );
-  });
-
-  useEffect(() => {
-    if (theme) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark"); // Save theme to local storage
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
-  }, [theme]);
+  const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
     <button
-      onClick={() => setTheme(!theme)}
-      className="px-4 py-2 rounded bg-bgContrast"
+      onClick={toggleTheme}
+      className="px-4 py-2 rounded bg-bgContrast bg-red-400 dark:bg-red-900"
     >
       {theme ? (
         <FontAwesomeIcon icon={faMoon} />
