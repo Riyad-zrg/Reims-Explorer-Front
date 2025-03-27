@@ -1,0 +1,6 @@
+services:
+  web:
+    image: ${PROD_IMAGE:?error}:${APP_VERSION:?error}
+    restart: always
+    ports:
+      - 8085:80
