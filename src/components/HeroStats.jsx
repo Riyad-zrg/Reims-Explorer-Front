@@ -1,9 +1,11 @@
 import "../assets/css/Hero.css";
 import StatsCards from "./StatsCards.jsx";
 
-
 /**
+ * HeroStats Component
  *
+ * Displays an introduction section about Reims along with statistical cards.
+ * @returns {JSX.Element} A section containing an introductory text and statistical cards.
  */
 export default function HeroStats() {
   return (

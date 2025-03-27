@@ -2,14 +2,20 @@ import { useState, useEffect } from "react";
 import "../assets/css/Navbar.css";
 
 /**
+ * Navbar Component
  *
+ * Displays a responsive navigation bar with a logo, menu links, and a login button.
+ * The menu toggles open/closed on small screens and closes automatically on resize if the screen width is 1024px or more.
+ * @returns {JSX.Element} A header containing the navigation menu.
  */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     /**
-     *
+     * Handles window resize event.
+     * Closes the menu if the screen width is 1024px or more.
+     * @returns {void} This function does not return anything.
      */
     function handleResize() {
       if (window.innerWidth >= 1024) {
