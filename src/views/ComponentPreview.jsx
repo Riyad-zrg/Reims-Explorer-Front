@@ -1,6 +1,6 @@
-import ExplorationItem from "../components/ExplorationItem.jsx";
 import { useEffect, useState } from "react";
 import { getExplorationDetails } from "../services/api/explorations.js";
+import ExplorationItem from "../components/exploration/ExplorationItem.jsx";
 
 /**
  * View for component preview
