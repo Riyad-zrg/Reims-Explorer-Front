@@ -1,0 +1,50 @@
+const BASE_URL = import.meta.env.VITE_API_URL;
+
+/**
+ * Function to retrieve api explorations with optional URL parameters
+ * @param {URLSearchParams} [urlParams] URL parameters for the request
+ * @returns {Promise<Response>} Json response
+ */
+export default function fetchAllExplorations(urlParams) {
+  return fetch(
+    urlParams
+      ? `${BASE_URL}/explorations?${urlParams.toString()}`
+      : `${BASE_URL}/explorations`,
+    {
+      method: "GET",
+    },
+  ).then((response) => {
+    if (!response.ok) {
+      throw new Error("Erreur lors de la récupération des explorations");
+    }
+    return response.json();
+  });
+}
+
+/**
+ * Function to retrieve expedition details
+ * @param {number} id user id
+ * @returns {Promise<Response>} Json response
+ */
+export function getExplorationDetails(id) {
+  return fetch(`${BASE_URL}/explorations/${id}`).then((response) => {
+    if (!response.ok) {
+      return response.text().then((text) => {
+        throw new Error(
+          `Erreur lors de la récupération de l'exploration ${id}: ${text}`,
+        );
+      });
+    }
+    return response.json();
+  });
+}
+
+/**
+ * Extracts the ID from a selection
+ * @param {string} selection The selection
+ * @returns {number} - The extracted ID
+ */
+export function getId(selection) {
+  const parts = selection.split("/");
+  return parseInt(parts.at(-1), 10);
+}
