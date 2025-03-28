@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import "../assets/css/Navbar.css";
+import "/src/assets/css/Navbar.css";
 
 /**
  * Navbar Component
@@ -30,7 +30,7 @@ export default function Navbar() {
   return (
     <header>
       <h2 className="logo">
-        <img src="/src/assets/img/logo.png" alt="logo" />
+        <img src="src/assets/img/logo.png" alt="logo" />
       </h2>
 
       <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)}>
