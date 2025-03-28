@@ -22,8 +22,9 @@ function StatsCards() {
       <AnimatedNumberCard
         classname="card"
         number={1250}
-        text="Km parcourus"
+        text="Parcourus"
         color="green"
+        unit="km"
       />
       <AnimatedNumberCard
         classname="card"
