@@ -37,14 +37,15 @@ function AnimatedNumberCard({ number, unit = null, text, color }) {
 
   return (
     <div
-      className={`block max-w-sm p-6 ${colorClass.bg} ${colorClass.border} rounded-lg shadow-sm`}
+      className={`block  p-2 ${colorClass.bg} ${colorClass.border} rounded-lg shadow-sm`}
+      style={{ padding: "14px", width: "250px" }}
     >
       <h4
         className={`mb-2 text-4xl text-center font-bold tracking-tight ${colorClass.text}`}
       >
         {currentNumber} {unit}
       </h4>
-      <p className={`font-normal ${colorClass.text}`}>{text}</p>
+      <p className={`font-normal text-center ${colorClass.text}`}>{text}</p>
     </div>
   );
 }
