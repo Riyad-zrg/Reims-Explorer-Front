@@ -11,8 +11,8 @@ import Explorations from "../views/Explorations.jsx";
 function Router() {
   return (
     <Switch>
-      <Route path="/test" component={ComponentPreview} />
       <Route path="/" component={HeroView} />
+      <Route path="/test" component={ComponentPreview} />
       <Route path="/exploration" component={Explorations} />
       <Route component={NotFound} />
     </Switch>
