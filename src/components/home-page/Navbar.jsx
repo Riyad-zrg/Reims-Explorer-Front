@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
 import "/src/assets/css/Navbar.css";
+import Explorations from "../../views/Explorations.jsx";
+import { Link } from "wouter";
+import ThemeToggle from "../ThemeToggle.jsx";
 
 /**
  * Navbar Component
@@ -38,11 +41,11 @@ export default function Navbar() {
       </button>
       <div className={`menu ${isOpen ? "open" : ""}`}>
         <nav className="navigation">
-          <a href="#">Profil</a>
-          <a href="#">Expeditions</a>
-          <a href="#">Notifications</a>
-          <a href="#">Map</a>
-          <a href="#">Paramètre</a>
+          <Link to="#">Profil</Link>
+          <Link to="/exploration">Explorations</Link>
+          <Link to="#">Notifications</Link>
+          <Link to="#">Map</Link>
+          <Link to="#">Paramètre</Link>
         </nav>
 
         <div className="login">
