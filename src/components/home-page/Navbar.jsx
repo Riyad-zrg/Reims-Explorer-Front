@@ -1,8 +1,5 @@
 import { useState, useEffect } from "react";
-import "/src/assets/css/Navbar.css";
-import Explorations from "../../views/Explorations.jsx";
 import { Link } from "wouter";
-import ThemeToggle from "../ThemeToggle.jsx";
 
 /**
  * Navbar Component
