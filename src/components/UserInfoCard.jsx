@@ -7,18 +7,20 @@ import React from "react";
  */
 function UserInfoCard() {
   return (
-    <div className="bg-gray-800 p-6 rounded-lg shadow-lg">
-      <div className="flex items-center gap-6 ml-25">
+    <div className="bg-gray-800 p-6 rounded-lg shadow-lg w-full max-w-4xl">
+      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
         <img
           src={userLogo}
           alt="User Profile"
-          className="w-32 h-32 rounded-full border-4 border-gray-600 object-cover ml-6"
+          className="w-32 h-32 sm:w-40 sm:h-40 rounded-full border-4 border-gray-600 object-cover"
         />
-        <div>
-          <h2 className="text-white text-2xl font-bold">
+        <div className="text-center sm:text-left">
+          <h2 className="text-white text-2xl sm:text-3xl font-bold mt-3 sm:mt-5">
             Nom de l'utilisateur
           </h2>
-          <p className="text-gray-400">Description de l'utilisateur</p>
+          <p className="text-gray-400 text-lg sm:text-xl mt-2">
+            Description de l'utilisateur
+          </p>
         </div>
       </div>
       <ProfileActions />
