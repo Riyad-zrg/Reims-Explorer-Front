@@ -9,11 +9,13 @@ import "../assets/css/Hero.css";
  */
 export default function HeroContent() {
   return (
-    <div className="page1">
+    <div className="flex justify-center items-center h-screen bg-[url(../img/background.png)] bg-no-repeat bg-cover">
       <Navbar />
-      <div className="content">
-        <h1>Reims Explorer</h1>
-        <a href="#">Explorer</a>
+      <div className="flex flex-col gap-15 text-center">
+        <h1 className="text-5xl md:text-8xl text-white font-bold uppercase text-center">
+          Reims Explorer
+        </h1>
+        <ButtonHomePage text="Explorer" />
       </div>
     </div>
   );
