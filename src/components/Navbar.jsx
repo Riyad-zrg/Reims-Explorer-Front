@@ -42,7 +42,7 @@ export default function Navbar() {
         className={`absolute top-0 left-0 w-full h-screen bg-black bg-opacity-95 flex flex-col items-center justify-center gap-6 text-white text-lg transition-transform ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:relative lg:flex-row lg:h-auto lg:bg-transparent lg:translate-x-0`}
       >
         <a
-          href="/profil"
+          href="/profile"
           className="hover:text-purple-500 transition cursor-pointer"
         >
           Profil
