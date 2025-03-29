@@ -24,14 +24,14 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 w-full h-20 bg-[#080c14] bg-opacity-90 flex items-center justify-between px-6 lg:px-12 z-50">
+    <header className="fixed top-0 left-0 w-full h-20 bg-[#080c14] bg-opacity-90 flex items-center justify-between px-6 lg:px-12 z-50 caret-transparent">
       <h2 className="w-24">
         <img src="/src/assets/img/logo.png" alt="logo" className="w-full" />
       </h2>
 
       <div className="flex items-center gap-4 lg:hidden">
         <button
-          className="text-white text-2xl mr-10"
+          className="text-white text-2xl mr-10 cursor-pointer"
           onClick={() => setIsOpen(!isOpen)}
         >
           ☰
@@ -41,7 +41,10 @@ export default function Navbar() {
       <nav
         className={`absolute top-0 left-0 w-full h-screen bg-black bg-opacity-95 flex flex-col items-center justify-center gap-6 text-white text-lg transition-transform ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:relative lg:flex-row lg:h-auto lg:bg-transparent lg:translate-x-0`}
       >
-        <a href="/profil" className="hover:text-purple-500 transition">
+        <a
+          href="/profil"
+          className="hover:text-purple-500 transition cursor-pointer"
+        >
           Profil
         </a>
         <a href="#" className="hover:text-purple-500 transition">
