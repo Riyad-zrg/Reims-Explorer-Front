@@ -1,12 +1,13 @@
 import { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMoon } from "@fortawesome/free-solid-svg-icons";
+import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 
 /**
  *
  */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isLightTheme, setIsLightTheme] = useState(false);
 
   useEffect(() => {
     /**
@@ -17,6 +18,7 @@ export default function Navbar() {
         setIsOpen(false);
       }
     }
+
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -60,9 +62,9 @@ export default function Navbar() {
       </nav>
 
       <FontAwesomeIcon
-        icon={faMoon}
+        icon={isLightTheme ? faSun : faMoon}
         className="hidden lg:block text-white text-2xl absolute right-8"
-        flip="horizontal"
+        onClick={() => setIsLightTheme(!isLightTheme)}
       />
     </header>
   );
