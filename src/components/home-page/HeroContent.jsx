@@ -1,5 +1,5 @@
 import Navbar from "./Navbar.jsx";
-import "../assets/css/Hero.css";
+import ButtonHomePage from "./ButtonHomePage.jsx";
 
 /**
  * HeroContent Component
