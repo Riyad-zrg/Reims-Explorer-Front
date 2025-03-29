@@ -45,7 +45,7 @@ export default function Navbar() {
           href="/profile"
           className="hover:text-purple-500 transition cursor-pointer"
         >
-          Profil
+          Profile
         </a>
         <a href="#" className="hover:text-purple-500 transition">
           Expéditions
