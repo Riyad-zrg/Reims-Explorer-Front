@@ -28,13 +28,8 @@ export default function Navbar() {
       </h2>
 
       <div className="flex items-center gap-4 lg:hidden">
-        <FontAwesomeIcon
-          icon={faMoon}
-          className="text-white text-2xl"
-          flip="horizontal"
-        />
         <button
-          className="text-white text-2xl"
+          className="text-white text-2xl mr-10"
           onClick={() => setIsOpen(!isOpen)}
         >
           ☰
