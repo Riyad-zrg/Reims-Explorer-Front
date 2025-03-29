@@ -11,7 +11,7 @@ import AnimatedNumberCard from "./AnimatedNumberCard";
  */
 function UserStatsCard({ number, text, color }) {
   return (
-    <div className="w-full sm:w-1/3">
+    <div className="w-full sm:w-1/2 lg:w-1/3">
       <AnimatedNumberCard number={number} text={text} color={color} />
     </div>
   );
