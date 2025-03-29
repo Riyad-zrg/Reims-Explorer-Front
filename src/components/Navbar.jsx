@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import "../assets/css/Navbar.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon } from "@fortawesome/free-solid-svg-icons";
 
@@ -18,42 +17,58 @@ export default function Navbar() {
         setIsOpen(false);
       }
     }
-
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   return (
-    <header>
-      <h2 className="logo">
-        <img src="/src/assets/img/logo.png" alt="logo" />
+    <header className="fixed top-0 left-0 w-full h-20 bg-[#080c14] bg-opacity-90 flex items-center justify-between px-6 lg:px-12 z-50">
+      <h2 className="w-24">
+        <img src="/src/assets/img/logo.png" alt="logo" className="w-full" />
       </h2>
-      <div className={"flex justify-center w-32 "}>
+
+      <div className="flex items-center gap-4 lg:hidden">
         <FontAwesomeIcon
-          className="ml-50 text-white flex"
           icon={faMoon}
-          size="3x"
+          className="text-white text-2xl"
           flip="horizontal"
         />
+        <button
+          className="text-white text-2xl"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          ☰
+        </button>
       </div>
-      <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)}>
-        ☰
-      </button>
-      <div className={`menu ${isOpen ? "open" : ""}`}>
-        <nav className="navigation">
-          <a href="/profil">Profil</a>
-          <a href="#">Expeditions</a>
-          <a href="#">Notifications</a>
-          <a href="#">Map</a>
-          <a className="Parametre" href="#">
-            Paramètre
-          </a>
-        </nav>
 
-        <div className="login">
-          <button>Login</button>
-        </div>
-      </div>
+      <nav
+        className={`absolute top-0 left-0 w-full h-screen bg-black bg-opacity-95 flex flex-col items-center justify-center gap-6 text-white text-lg transition-transform ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:relative lg:flex-row lg:h-auto lg:bg-transparent lg:translate-x-0`}
+      >
+        <a href="/profil" className="hover:text-purple-500 transition">
+          Profil
+        </a>
+        <a href="#" className="hover:text-purple-500 transition">
+          Expéditions
+        </a>
+        <a href="#" className="hover:text-purple-500 transition">
+          Notifications
+        </a>
+        <a href="#" className="hover:text-purple-500 transition">
+          Map
+        </a>
+        <a href="#" className="hover:text-purple-500 transition">
+          Paramètre
+        </a>
+        <button className="px-6 py-2 border-2 border-purple-500 text-purple-500 rounded-lg hover:bg-purple-500 hover:text-white transition">
+          Login
+        </button>
+      </nav>
+
+      <FontAwesomeIcon
+        icon={faMoon}
+        className="hidden lg:block text-white text-2xl absolute right-8"
+        flip="horizontal"
+      />
     </header>
   );
 }
