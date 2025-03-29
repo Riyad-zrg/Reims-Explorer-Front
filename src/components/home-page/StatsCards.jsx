@@ -1,4 +1,4 @@
-import AnimatedNumberCard from "../components/AnimatedNumberCard.jsx";
+import AnimatedNumberCard from "../AnimatedNumberCard.jsx";
 
 /**
  * View for component preview
@@ -6,7 +6,7 @@ import AnimatedNumberCard from "../components/AnimatedNumberCard.jsx";
  */
 function StatsCards() {
   return (
-    <div className="stats-cards">
+    <div className="flex justify-center gap-8 flex-wrap pb-10">
       <AnimatedNumberCard
         classname="card"
         number={45}
