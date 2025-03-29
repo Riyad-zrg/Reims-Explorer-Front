@@ -9,7 +9,7 @@ import Map from "../components/Map";
  */
 function ProfilePage() {
   return (
-    <div className="bg-gray-900 min-h-screen overflow-hidden">
+    <div className="bg-gray-900 min-h-screen overflow-hidden caret-transparent">
       <div className="h-20">
         <Navbar />
       </div>
