@@ -48,3 +48,17 @@ export function getId(selection) {
   const parts = selection.split("/");
   return parseInt(parts.at(-1), 10);
 }
+
+/**
+ *
+ * @param id
+ */
+export function getEnseigneDetails(id) {
+  const url = `${BASE_URL}/enseignes/${id}`;
+  return fetch(url).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Erreur lors de la récupération de l'enseigne: ${id}`);
+    }
+    return response.json();
+  });
+}
