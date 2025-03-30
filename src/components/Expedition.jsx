@@ -1,5 +1,5 @@
 import "/src/assets/css/Expedition.css";
-import ExpeditionMap from "./ExpeditionMap.jsx";
+import ExplorationMap from "./ExplorationMap.jsx";
 
 /**
  *
@@ -7,7 +7,7 @@ import ExpeditionMap from "./ExpeditionMap.jsx";
 export default function Expedition() {
   return (
     <div className="expedition-page">
-      <ExpeditionMap />
+      <ExplorationMap />
       <div className="content">
         <div className="title">
           <h1 className="text-center text-dark">Direction</h1>

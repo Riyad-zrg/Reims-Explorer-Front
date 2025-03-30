@@ -3,7 +3,7 @@ import "leaflet/dist/leaflet.css";
 /**
  *
  */
-export default function ExpeditionMap() {
+export default function ExplorationMap() {
   return (
     <MapContainer center={[49.24109599653854, 4.0616433224435315]} zoom={12}>
       <TileLayer

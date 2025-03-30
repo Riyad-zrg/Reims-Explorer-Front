@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import ExpeditionMap from "../ExpeditionMap.jsx";
+import ExplorationMap from "../ExplorationMap.jsx";
 import "/src/assets/css/Expedition.css";
 import Loading from "../Loading.jsx";
 
@@ -10,9 +10,9 @@ import Loading from "../Loading.jsx";
  */
 export default function ExplorationDetail({ listLieu }) {
   return (
-    <div className="expedition-page">
-      <ExpeditionMap />
-      <div className="content">
+    <div className="exploration-page">
+      <ExplorationMap />
+      <div className="exploration-content">
         <div className="title">
           <h1 className="text-center text-dark">Direction</h1>
         </div>
