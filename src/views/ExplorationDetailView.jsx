@@ -6,6 +6,7 @@ import {
   getLieuDetails,
 } from "../services/api/explorations.js";
 import Loading from "../components/Loading.jsx";
+import ExplorationDetail from "../components/exploration/ExplorationDetail.jsx";
 
 /**
  *
@@ -47,18 +48,8 @@ export default function ExplorationDetailView() {
         <Loading />
       ) : (
         <div>
-          <h2>Enseignes</h2>
           <ul>
-            {listLieu.map((enseigne) => (
-              <li key={enseigne["@id"]}>
-                <strong>{enseigne.lieuData.nom}</strong>
-                <ul>
-                  <li>Adresse: {enseigne.lieuData.adresse}</li>
-                  <li>Code postal: {enseigne.lieuData.quartier}</li>
-                  <li>Ville: {enseigne.lieuData.description}</li>
-                </ul>
-              </li>
-            ))}
+            <ExplorationDetail listLieu={listLieu} />
           </ul>
         </div>
       )}
