@@ -62,3 +62,18 @@ export function getEnseigneDetails(id) {
     return response.json();
   });
 }
+
+/**
+ *
+ * @param id
+ */
+export function getLieuDetails(id) {
+  const url = `${BASE_URL}/lieus/${id}`;
+  console.log(`Fetching lieu details from: ${url}`);
+  return fetch(url).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Erreur lors de la récupération du lieu: ${id}`);
+    }
+    return response.json();
+  });
+}
