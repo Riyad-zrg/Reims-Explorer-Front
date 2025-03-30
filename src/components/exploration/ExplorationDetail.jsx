@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import ExpeditionMap from "../ExpeditionMap.jsx";
 import "/src/assets/css/Expedition.css";
+import Loading from "../Loading.jsx";
 
 /**
  *
@@ -11,7 +12,6 @@ export default function ExplorationDetail({ listLieu }) {
   return (
     <div className="expedition-page">
       <ExpeditionMap />
-
       <div className="content">
         <div className="title">
           <h1 className="text-center text-dark">Direction</h1>
@@ -20,31 +20,35 @@ export default function ExplorationDetail({ listLieu }) {
         <div className="trait"></div>
 
         <div className="steps">
-          {listLieu.map((enseigne) => (
-            <div key={enseigne["@id"]} className="step">
-              <div className="icon">
-                <div className="filled-circle">
-                  <img
-                    src="https://cdn-icons-png.flaticon.com/128/5870/5870675.png"
-                    alt="Point Icon"
-                  />
+          {listLieu.length === 0 ? (
+            <Loading />
+          ) : (
+            listLieu.map((enseigne) => (
+              <div key={enseigne["@id"]} className="step">
+                <div className="icon">
+                  <div className="filled-circle">
+                    <img
+                      src="https://cdn-icons-png.flaticon.com/128/5870/5870675.png"
+                      alt="Point Icon"
+                    />
+                  </div>
+                  <div className="circle">
+                    <img
+                      src="https://cdn-icons-png.flaticon.com/128/808/808569.png"
+                      alt="Dash Icon"
+                    />
+                  </div>
+                  <div className="filled-circle">
+                    <img
+                      src="https://cdn-icons-png.flaticon.com/128/5870/5870675.png"
+                      alt="Point Icon"
+                    />
+                  </div>
                 </div>
-                <div className="circle">
-                  <img
-                    src="https://cdn-icons-png.flaticon.com/128/808/808569.png"
-                    alt="Dash Icon"
-                  />
-                </div>
-                <div className="filled-circle">
-                  <img
-                    src="https://cdn-icons-png.flaticon.com/128/5870/5870675.png"
-                    alt="Point Icon"
-                  />
-                </div>
+                <div className="step-name">{enseigne.lieuData.nom}</div>
               </div>
-              <div className="step-name">{enseigne.lieuData.nom}</div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </div>
     </div>
