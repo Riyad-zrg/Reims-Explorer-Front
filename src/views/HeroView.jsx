@@ -1,5 +1,5 @@
-import HeroContent from "../components/HeroContent.jsx";
-import HeroStats from "../components/HeroStats.jsx";
+import HeroContent from "../components/home-page/HeroContent.jsx";
+import HeroStats from "../components/home-page/HeroStats.jsx";
 
 /**
  * HeroView Component
@@ -9,7 +9,7 @@ import HeroStats from "../components/HeroStats.jsx";
  */
 export default function HeroView() {
   return (
-    <div className="hero">
+    <div className="flex flex-col">
       <HeroContent />
       <HeroStats />
     </div>
