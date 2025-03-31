@@ -5,8 +5,20 @@ import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import eslintConfigESLint from "eslint-config-eslint";
 import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
+import nodePlugin from "eslint-plugin-n";
 
 export default [
+  {
+    plugins: { n: nodePlugin },
+    rules: {
+      "n/no-unsupported-features/node-builtins": [
+        "error",
+        {
+          ignores: ["fetch"],
+        },
+      ],
+    },
+  },
   { ignores: ["dist"] },
   {
     files: ["**/*.{js,jsx}"],
