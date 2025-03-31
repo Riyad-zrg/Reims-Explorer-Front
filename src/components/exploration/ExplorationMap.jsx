@@ -7,7 +7,13 @@ import L from "leaflet";
 import { useEffect } from "react";
 import "leaflet-routing-machine";
 
-const createCustomIcon = (index, total) => {
+/**
+ * Creates a custom icon for map markers.
+ * @param {number} index The index of the point in the list of waypoints.
+ * @param {number} total The total number of waypoints.
+ * @returns {L.DivIcon} - A custom Leaflet div icon.
+ */
+function createCustomIcon(index, total) {
   return L.divIcon({
     html: `
       <div class="custom-marker">
@@ -17,24 +23,24 @@ const createCustomIcon = (index, total) => {
     className: "custom-marker-container",
     iconSize: [24, 24 + (index < total - 1 ? 16 : 0)],
   });
-};
+}
 
 /**
- *
- * @param root0
- * @param root0.waypoints
- * @param root0.listLieu
+ * Component that manages route plotting between multiple waypoints.
+ * @param {Object} props Component properties.
+ * @param {L.LatLng[]} props.waypoints List of waypoints for the route.
+ * @param {Object[]} props.listLieu List of locations containing additional information.
+ * @returns {null} - Does not return any JSX, as it directly interacts with the map.
  */
 function Routing({ waypoints, listLieu }) {
   const map = useMap();
 
   useEffect(() => {
-    if (!waypoints || waypoints.length < 2) return undefined;
+    if (!waypoints || waypoints.length < 2) return null;
 
     const routingControl = L.Routing.control({
       waypoints,
       routeWhileDragging: true,
-      show: false,
       addWaypoints: false,
       draggableWaypoints: true,
       fitSelectedRoutes: true,
@@ -53,7 +59,6 @@ function Routing({ waypoints, listLieu }) {
           title: listLieu[i]?.lieuData?.nom || `Point ${i + 1}`,
         }).bindTooltip(listLieu[i]?.lieuData?.nom || `Point ${i + 1}`, {
           permanent: true,
-          direction: "right",
           offset: [10, 0],
           className: "custom-tooltip",
         });
@@ -67,9 +72,10 @@ function Routing({ waypoints, listLieu }) {
 }
 
 /**
- *
- * @param root0
- * @param root0.listLieu
+ * Main map component displaying locations and routes.
+ * @param {Object} props Component properties.
+ * @param {Object[]} props.listLieu List of locations with latitude and longitude.
+ * @returns {JSX.Element} - A map with markers and a routing layer.
  */
 export default function ExplorationMap({ listLieu }) {
   const waypoints = listLieu.map((enseigne) =>
@@ -77,11 +83,7 @@ export default function ExplorationMap({ listLieu }) {
   );
 
   return (
-    <MapContainer
-      center={[49.24109599653854, 4.0616433224435315]}
-      zoom={12}
-      style={{ height: "100vh", width: "100%" }}
-    >
+    <MapContainer center={[49.24109599653854, 4.0616433224435315]} zoom={12}>
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
