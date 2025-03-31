@@ -6,6 +6,7 @@ import {
   faArrowLeft,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
+import PropTypes from "prop-types";
 import SwipeMap from "./SwipeMap.jsx";
 
 /**
@@ -83,3 +84,15 @@ export default function SwipeCard({ lieu, onClick }) {
     </div>
   );
 }
+
+SwipeCard.propTypes = {
+  lieu: PropTypes.shape({
+    "@id": PropTypes.string.isRequired,
+    nom: PropTypes.string.isRequired,
+    tarifAdulte: PropTypes.number.isRequired,
+    adresse: PropTypes.string.isRequired,
+    description: PropTypes.string.isRequired,
+    latitude: PropTypes.number.isRequired,
+    longitude: PropTypes.number.isRequired,
+  }),
+};
