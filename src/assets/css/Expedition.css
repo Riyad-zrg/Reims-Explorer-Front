@@ -6,7 +6,9 @@
     background: #ffffff;
 }
 
-
+.leaflet-routing-container {
+    display: none;
+}
 .leaflet-container {
     display:flex;
     width: 100%;
@@ -126,6 +128,30 @@
     width: 100%;
 
 }
+.custom-marker {
+     position: relative;
+     background: #3388ff;
+     color: white;
+     border-radius: 50%;
+     width: 24px;
+     height: 24px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-weight: bold;
+ }
+
+
+
+/* Style des tooltips */
+.custom-tooltip {
+    background: white;
+    border: 1px solid #3388ff;
+    border-radius: 4px;
+    padding: 2px 5px;
+    font-size: 12px;
+    white-space: nowrap;
+}
 
 
 /* ------------------------- Media Queries ------------------------- */
@@ -176,6 +202,10 @@
         height: 100%;
         z-index: 0;
     }
+    .leaflet-routing-container {
+        display: block;
+    }
+
 
 
 
