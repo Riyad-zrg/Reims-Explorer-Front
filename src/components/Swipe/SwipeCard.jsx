@@ -29,7 +29,7 @@ export default function SwipeCard({ lieu, onClick }) {
   }
 
   return (
-    <div className="relative flex flex-col my-6 bg-white dark:bg-gray-800 shadow-sm border border-slate-200 dark:border-gray-700 rounded-lg w-96">
+    <div className="relative flex flex-col my-6 bg-white dark:bg-gray-800 shadow-sm border border-slate-200 dark:border-gray-700 rounded-lg w-96 h-144">
       <div className="p-4">
         <h6 className="mb-2 text-slate-800 dark:text-slate-200 text-xl font-bold">
           {lieu.nom}
