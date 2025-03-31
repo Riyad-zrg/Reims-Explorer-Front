@@ -29,24 +29,36 @@ export default function SwipeCard({ lieu, onClick }) {
   }
 
   return (
-    <div className="relative flex flex-col my-6 bg-white shadow-sm border border-slate-200 rounded-lg w-96">
+    <div className="relative flex flex-col my-6 bg-white dark:bg-gray-800 shadow-sm border border-slate-200 dark:border-gray-700 rounded-lg w-96">
       <div className="p-4">
-        <h6 className="mb-2 text-slate-800 text-xl font-bold">{lieu.nom}</h6>
+        <h6 className="mb-2 text-slate-800 dark:text-slate-200 text-xl font-bold">
+          {lieu.nom}
+        </h6>
         <div className="flex justify-between mb-2">
           <div className="flex flex-row gap-2 items-center">
-            <span className="text-slate-600 font-bold">Prix:</span>
-            <span className="text-slate-600">{lieu.tarifAdulte} €</span>
+            <span className="text-slate-600 dark:text-slate-300 font-bold">
+              Prix:
+            </span>
+            <span className="text-slate-600 dark:text-slate-300">
+              {lieu.tarifAdulte} €
+            </span>
           </div>
           <div className="flex flex-row gap-2 items-center">
-            <span className="text-slate-600 font-bold">Notes:</span>
-            <span className="text-slate-600">
+            <span className="text-slate-600 dark:text-slate-300 font-bold">
+              Notes:
+            </span>
+            <span className="text-slate-600 dark:text-slate-300">
               <SwipeRating rate={lieu.note} />
             </span>
           </div>
         </div>
         <div className="flex flex-row gap-2">
-          <span className="text-slate-600 font-bold">Adresse:</span>
-          <span className="text-slate-600">{lieu.adresse}</span>
+          <span className="text-slate-600 dark:text-slate-300 font-bold">
+            Adresse:
+          </span>
+          <span className="text-slate-600 dark:text-slate-300">
+            {lieu.adresse}
+          </span>
         </div>
       </div>
       <div className="relative h-56 m-2.5 overflow-hidden text-white rounded-md">
@@ -73,24 +85,24 @@ export default function SwipeCard({ lieu, onClick }) {
         </button>
       </div>
       <div className="p-4">
-        <p className="text-slate-600 leading-normal font-light">
+        <p className="text-slate-600 dark:text-slate-200 leading-normal font-normal">
           {lieu.description}
         </p>
       </div>
       <div className="px-4 pb-4 pt-0 mt-2 flex justify-around">
         <button
-          className="rounded-full bg-red-600 w-16 h-16 flex items-center justify-center border border-transparent text-center text-3xl text-white transition-all shadow-md hover:shadow-lg focus:shadow-none active:bg-red-400 hover:bg-red-400 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+          className="rounded-full bg-red-600 dark:bg-red-500 w-16 h-16 flex items-center justify-center border border-transparent text-center text-3xl text-white transition-all shadow-md hover:shadow-lg focus:shadow-none active:bg-red-400 hover:bg-red-400 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           type="button"
           onClick={() => onClick(lieu["@id"], "dislike")}
         >
-          <FontAwesomeIcon icon={faXmark} />
+          <FontAwesomeIcon icon={faXmark} className="dark:text-gray-800" />
         </button>
         <button
-          className="rounded-full bg-green-600 w-16 h-16 flex items-center justify-center border border-transparent text-center text-2xl text-white transition-all shadow-md hover:shadow-lg focus:shadow-none active:bg-green-500 hover:bg-green-500 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+          className="rounded-full bg-green-600 dark:bg-green-500 w-16 h-16 flex items-center justify-center border border-transparent text-center text-2xl text-white transition-all shadow-md hover:shadow-lg focus:shadow-none active:bg-green-500 hover:bg-green-500 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           type="button"
           onClick={() => onClick(lieu["@id"], "like")}
         >
-          <FontAwesomeIcon icon={faHeart} />
+          <FontAwesomeIcon icon={faHeart} className="dark:text-gray-800" />
         </button>
       </div>
     </div>
