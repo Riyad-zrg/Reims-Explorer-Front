@@ -1,4 +1,5 @@
 import SwipeCard from "../components/Swipe/SwipeCard.jsx";
+import SwipeCardSkeleton from "../components/Swipe/SwipeCardSkeleton.jsx";
 
 /**
  * View for component preview
@@ -52,8 +53,9 @@ function ComponentPreview() {
   };
 
   return (
-    <div className="flex justify-center items-center min-h-screen">
+    <div className="flex justify-center items-center min-h-screen gap-7">
       <SwipeCard lieu={lieu} onClick={(id, value) => console.log(id, value)} />
+      <SwipeCardSkeleton />
     </div>
   );
 }
