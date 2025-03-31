@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import PropTypes from "prop-types";
 import SwipeMap from "./SwipeMap.jsx";
+import SwipeRating from "./SwipeRating.jsx";
 
 /**
  * SwipeCard component
@@ -32,14 +33,21 @@ export default function SwipeCard({ lieu, onClick }) {
       <div className="p-4">
         <h6 className="mb-2 text-slate-800 text-xl font-bold">{lieu.nom}</h6>
         <div className="flex justify-between mb-2">
-          <span className="text-slate-600">Prix: {lieu.tarifAdulte}€</span>
-          <span className="text-slate-600">Horaires: 9h - 18h</span>
           <div className="flex flex-row gap-2 items-center">
             <span className="text-slate-600 font-bold">Prix:</span>
             <span className="text-slate-600">{lieu.tarifAdulte} €</span>
           </div>
+          <div className="flex flex-row gap-2 items-center">
+            <span className="text-slate-600 font-bold">Notes:</span>
+            <span className="text-slate-600">
+              <SwipeRating rate={lieu.note} />
+            </span>
+          </div>
         </div>
-        <p className="text-slate-600 mb-2">{lieu.adresse}</p>
+        <div className="flex flex-row gap-2">
+          <span className="text-slate-600 font-bold">Adresse:</span>
+          <span className="text-slate-600">{lieu.adresse}</span>
+        </div>
       </div>
       <div className="relative h-56 m-2.5 overflow-hidden text-white rounded-md">
         {showMap ? (
