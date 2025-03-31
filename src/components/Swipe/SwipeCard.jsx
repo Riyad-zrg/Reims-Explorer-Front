@@ -34,6 +34,10 @@ export default function SwipeCard({ lieu, onClick }) {
         <div className="flex justify-between mb-2">
           <span className="text-slate-600">Prix: {lieu.tarifAdulte}€</span>
           <span className="text-slate-600">Horaires: 9h - 18h</span>
+          <div className="flex flex-row gap-2 items-center">
+            <span className="text-slate-600 font-bold">Prix:</span>
+            <span className="text-slate-600">{lieu.tarifAdulte} €</span>
+          </div>
         </div>
         <p className="text-slate-600 mb-2">{lieu.adresse}</p>
       </div>
