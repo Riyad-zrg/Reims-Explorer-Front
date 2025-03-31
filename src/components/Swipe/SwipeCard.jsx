@@ -113,6 +113,7 @@ SwipeCard.propTypes = {
   lieu: PropTypes.shape({
     "@id": PropTypes.string.isRequired,
     nom: PropTypes.string.isRequired,
+    note: PropTypes.number.isRequired,
     tarifAdulte: PropTypes.number.isRequired,
     adresse: PropTypes.string.isRequired,
     description: PropTypes.string.isRequired,
