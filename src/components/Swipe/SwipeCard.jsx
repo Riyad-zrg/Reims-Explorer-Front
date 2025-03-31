@@ -15,7 +15,7 @@ import SwipeMap from "./SwipeMap.jsx";
  * @param {Function} props.onClick Function to handle click events
  * @returns {JSX.Element} SwipeCard
  */
-export default function SwipeCard({ lieu }) {
+export default function SwipeCard({ lieu, onClick }) {
   const [showMap, setShowMap] = useState(false);
 
   /**
@@ -68,12 +68,14 @@ export default function SwipeCard({ lieu }) {
         <button
           className="rounded-full bg-red-600 w-16 h-16 flex items-center justify-center border border-transparent text-center text-3xl text-white transition-all shadow-md hover:shadow-lg focus:shadow-none active:bg-red-400 hover:bg-red-400 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           type="button"
+          onClick={() => onClick(lieu["@id"], "dislike")}
         >
           <FontAwesomeIcon icon={faXmark} />
         </button>
         <button
           className="rounded-full bg-green-600 w-16 h-16 flex items-center justify-center border border-transparent text-center text-2xl text-white transition-all shadow-md hover:shadow-lg focus:shadow-none active:bg-green-500 hover:bg-green-500 active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           type="button"
+          onClick={() => onClick(lieu["@id"], "like")}
         >
           <FontAwesomeIcon icon={faHeart} />
         </button>
