@@ -1,5 +1,6 @@
 import Router from "./components/Router.jsx";
 import { ThemeProvider } from "./contexts/ThemeContext.jsx";
+import { VisiteurProvider } from "./contexts/VisiteurContext.jsx";
 
 /**
  * Application component
@@ -7,11 +8,13 @@ import { ThemeProvider } from "./contexts/ThemeContext.jsx";
  */
 function App() {
   return (
-    <ThemeProvider>
-      <div className="app">
-        <Router />
-      </div>
-    </ThemeProvider>
+    <VisiteurProvider>
+      <ThemeProvider>
+        <div className="app">
+          <Router />
+        </div>
+      </ThemeProvider>
+    </VisiteurProvider>
   );
 }
 
