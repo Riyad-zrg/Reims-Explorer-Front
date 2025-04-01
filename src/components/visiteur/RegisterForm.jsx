@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import "../../assets/css/RegisterForm.css";
 import PropTypes from "prop-types";
+import { loginURL } from "../../services/api/users.js";
 
 /**
  * Register form to create an account
@@ -70,6 +71,9 @@ function RegisterForm({ onSubmit }) {
         <div>
           <label>Valider mot de passe :</label>
           <input type="password" name="password_bis" required />
+        </div>
+        <div className="account">
+          Déjà un compte ? &nbsp; <a href={loginURL()}> Se connecter</a>
         </div>
         {errorMessage && <p className={"error"}>{errorMessage}</p>}
         <button type="submit" disabled={isLoading}>
