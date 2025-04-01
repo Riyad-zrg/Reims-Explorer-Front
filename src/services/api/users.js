@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_PLATEFORM_URL;
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 /**
  * Function to retrieve api users with optional URL parameters
