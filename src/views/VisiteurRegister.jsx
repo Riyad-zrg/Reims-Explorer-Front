@@ -1,7 +1,8 @@
 import { useLocation } from "wouter";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { postVisiteur } from "../services/api/users.js";
 import RegisterForm from "../components/visiteur/RegisterForm.jsx";
+import { VisiteurContext } from "../contexts/VisiteurContext.jsx";
 
 /**
  * Visiteur register page
@@ -10,6 +11,7 @@ import RegisterForm from "../components/visiteur/RegisterForm.jsx";
 function VisiteurRegister() {
   const [visiteurData, setVisiteurData] = useState(null);
   const [, setLocation] = useLocation();
+  const visiteur = useContext(VisiteurContext);
 
   useEffect(() => {
     if (!visiteurData) return;
@@ -18,6 +20,10 @@ function VisiteurRegister() {
     });
   }, [visiteurData, setLocation]);
 
+  if (visiteur.visiteurData) {
+    setLocation("/");
+    // should redirect to profile when implemented
+  }
   return <RegisterForm onSubmit={(data) => setVisiteurData(data)} />;
 }
 
