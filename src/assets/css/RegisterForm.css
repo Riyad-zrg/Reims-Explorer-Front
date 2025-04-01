@@ -98,9 +98,13 @@ form>button:hover {
 
 @media screen and (min-width: 900px) {
     .registerForm {
-        width: calc(800px + 12%);
         margin: 0 auto;
         justify-content: center;
+    }
+
+    form, .trait{
+        width: calc(800px + 12%);
+        margin:  auto;
     }
 
     .reimsExpl>h1{
