@@ -45,7 +45,9 @@ export default function ExplorationDetailView() {
   return (
     <div className="ExplorationDetailView">
       {exploration === null ? (
-        <Loading />
+        <div className="flex items-center justify-center min-h-screen">
+          <Loading />
+        </div>
       ) : (
         <ExplorationDetail listLieu={listLieu} />
       )}
