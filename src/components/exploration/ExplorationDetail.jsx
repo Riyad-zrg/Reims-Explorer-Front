@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import ExplorationMap from "./ExplorationMap.jsx";
 import "/src/assets/css/Expedition.css";
 import Loading from "../Loading.jsx";
+import Navbar from "../Navbar.jsx";
 
 /**
  *
@@ -11,6 +12,8 @@ import Loading from "../Loading.jsx";
 export default function ExplorationDetail({ listLieu }) {
   return (
     <div className="exploration-page">
+      <Navbar />
+
       <ExplorationMap listLieu={listLieu} />
       <div className="exploration-content">
         <div className="title">
