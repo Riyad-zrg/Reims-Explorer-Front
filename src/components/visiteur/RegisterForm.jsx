@@ -9,10 +9,12 @@ import PropTypes from "prop-types";
  */
 function RegisterForm({ onSubmit }) {
   const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = useCallback(
     (event) => {
       event.preventDefault();
+      setIsLoading(true);
 
       const formData = {
         nom: event.target.nom.value,
@@ -28,11 +30,15 @@ function RegisterForm({ onSubmit }) {
         );
         event.target.password.value = "";
         event.target.password_bis.value = "";
+        setIsLoading(false);
         return;
       }
       setErrorMessage("");
 
       onSubmit(formData);
+      setIsLoading(false);
+      event.target.password.value = "";
+      event.target.password_bis.value = "";
     },
     [onSubmit],
   );
@@ -66,7 +72,9 @@ function RegisterForm({ onSubmit }) {
           <input type="password" name="password_bis" required />
         </div>
         {errorMessage && <p className={"error"}>{errorMessage}</p>}
-        <button type="submit">Créer un compte</button>
+        <button type="submit" disabled={isLoading}>
+          {isLoading ? "Création en cours..." : "Créer un compte"}
+        </button>
       </form>
     </section>
   );
