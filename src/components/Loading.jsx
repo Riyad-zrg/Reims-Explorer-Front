@@ -1,5 +1,8 @@
 /**
+ * Loading Component
  *
+ * This component displays a loading animation with a spinning SVG icon
+ * @returns {JSX.Element} A loading indicator
  */
 export default function Loading() {
   return (

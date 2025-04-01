@@ -5,9 +5,16 @@ import Loading from "../Loading.jsx";
 import Navbar from "../home-page/Navbar.jsx";
 
 /**
+ * ExplorationDetail Component
  *
- * @param root0
- * @param root0.listLieu
+ * This component displays an exploration page with a map and a list of places (steps).
+ * It includes:
+ * - A navigation bar
+ * - An interactive map showing locations
+ * - A step-by-step direction guide
+ * @param {Object} props Component props
+ * @param {Array} props.listLieu List of locations to display in the exploration guide
+ * @returns {JSX.Element} The ExplorationDetail component
  */
 export default function ExplorationDetail({ listLieu }) {
   return (

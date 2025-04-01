@@ -9,7 +9,12 @@ import Loading from "../components/Loading.jsx";
 import ExplorationDetail from "../components/exploration/ExplorationDetail.jsx";
 
 /**
+ * ExplorationDetailView Component
  *
+ * This component retrieves and displays details of an exploration.
+ * It fetches exploration data, retrieves associated enseignes,
+ * and then fetches location details for each enseigne.
+ * @returns {JSX.Element} The ExplorationDetailView component
  */
 export default function ExplorationDetailView() {
   const { id } = useParams();
