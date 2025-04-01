@@ -36,7 +36,7 @@ function Routing({ waypoints, listLieu }) {
   const map = useMap();
 
   useEffect(() => {
-    if (!waypoints || waypoints.length < 2) return null;
+    if (!waypoints || waypoints.length < 2) return;
 
     const routingControl = L.Routing.control({
       waypoints,

@@ -47,11 +47,7 @@ export default function ExplorationDetailView() {
       {exploration === null ? (
         <Loading />
       ) : (
-        <div>
-          <ul>
-            <ExplorationDetail listLieu={listLieu} />
-          </ul>
-        </div>
+        <ExplorationDetail listLieu={listLieu} />
       )}
     </div>
   );
