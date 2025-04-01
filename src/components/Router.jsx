@@ -3,6 +3,7 @@ import ComponentPreview from "../views/ComponentPreview.jsx";
 import HeroView from "../views/HeroView.jsx";
 import { NotFound } from "../views/NotFound.jsx";
 import Explorations from "../views/Explorations.jsx";
+import VisiteurRegister from "../views/VisiteurRegister.jsx";
 
 /**
  * Create a Router component
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={HeroView} />
       <Route path="/test" component={ComponentPreview} />
       <Route path="/exploration" component={Explorations} />
+      <Route path="/register" component={VisiteurRegister} />
       <Route component={NotFound} />
     </Switch>
   );
