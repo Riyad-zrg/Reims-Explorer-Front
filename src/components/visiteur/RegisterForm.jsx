@@ -1,17 +1,49 @@
+import { useState, useCallback } from "react";
 import "../../assets/css/RegisterForm.css";
+import PropTypes from "prop-types";
 
 /**
  * Register form to create an account
+ * @param {Function} onSubmit action when form is submitted
  * @returns {JSX.Element} the register form
  */
-function RegisterForm() {
+function RegisterForm({ onSubmit }) {
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = useCallback(
+    (event) => {
+      event.preventDefault();
+
+      const formData = {
+        nom: event.target.nom.value,
+        prenom: event.target.prenom.value,
+        email: event.target.email.value,
+        password: event.target.password.value,
+        passwordBis: event.target.password_bis.value,
+      };
+
+      if (formData.password !== formData.passwordBis) {
+        setErrorMessage(
+          "Les mots de passe ne correspondent pas. Veuillez réessayer",
+        );
+        event.target.password.value = "";
+        event.target.password_bis.value = "";
+        return;
+      }
+      setErrorMessage("");
+
+      onSubmit(formData);
+    },
+    [onSubmit],
+  );
+
   return (
     <section className="registerForm">
       <div className="reimsExpl">
         <h1>Reims Explorer</h1>
         <div className={"trait"}></div>
       </div>
-      <form>
+      <form onSubmit={handleSubmit}>
         <h2>Créez votre compte</h2>
         <div>
           <label>Nom :</label>
@@ -33,10 +65,14 @@ function RegisterForm() {
           <label>Valider mot de passe :</label>
           <input type="password" name="password_bis" required />
         </div>
+        {errorMessage && <p className={"error"}>{errorMessage}</p>}
         <button type="submit">Créer un compte</button>
       </form>
     </section>
   );
 }
+RegisterForm.propTypes = {
+  onSubmit: PropTypes.func.isRequired,
+};
 
 export default RegisterForm;
