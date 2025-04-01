@@ -6,7 +6,7 @@ const BASE_URL = import.meta.env.VITE_API_PLATEFORM_URL;
  * @returns {Promise<Response>} Json response
  */
 export default function fetchAllUsers(urlParams) {
-  return fetch(`${BASE_URL}/api/users?${urlParams.toString()}`, {
+  return fetch(`${BASE_URL}/users?${urlParams.toString()}`, {
     method: "GET",
   }).then((response) => {
     if (!response.ok) {
@@ -22,7 +22,7 @@ export default function fetchAllUsers(urlParams) {
  * @returns {Promise<Response>} Json response
  */
 export function getUserDetails(id) {
-  return fetch(`${BASE_URL}/api/users/${id}`).then((response) => {
+  return fetch(`${BASE_URL}/users/${id}`).then((response) => {
     if (!response.ok) {
       throw new Error(`Erreur lors de la récupération du user ${id}`);
     }
@@ -35,7 +35,7 @@ export function getUserDetails(id) {
  * @returns {Promise<Response>|null} promise of user data if user is logged, else null
  */
 export function getMyAccount() {
-  return fetch(`${BASE_URL}/api/myAccount`, {
+  return fetch(`${BASE_URL}/myAccount`, {
     credentials: "include", // Permet de transmettre les cookies de session
   }).then((response) => {
     if (response.status === 401) {
