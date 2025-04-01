@@ -38,7 +38,7 @@ function RegisterForm({ onSubmit }) {
   );
 
   return (
-    <section className="registerForm">
+    <section className="registerForm bg-white dark:bg-gray-900 min-h-screen">
       <div className="reimsExpl">
         <h1>Reims Explorer</h1>
         <div className={"trait"}></div>
