@@ -18,13 +18,7 @@ function VisiteurRegister() {
     });
   }, [visiteurData, setLocation]);
 
-  return (
-    <RegisterForm
-      title="Ajouter un signet"
-      submit="Créer"
-      onSubmit={(data) => setVisiteurData(data)}
-    />
-  );
+  return <RegisterForm onSubmit={(data) => setVisiteurData(data)} />;
 }
 
 export default VisiteurRegister;
