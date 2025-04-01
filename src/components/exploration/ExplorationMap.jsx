@@ -47,7 +47,7 @@ function Routing({ waypoints, listLieu }) {
       lineOptions: {
         styles: [
           {
-            color: "#3388ff",
+            color: "#615fff",
             weight: 6,
             opacity: 0.8,
           },
