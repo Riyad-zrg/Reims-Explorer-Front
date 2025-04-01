@@ -59,7 +59,7 @@ form>div {
 }
 
 label {
-    font-size: 14px;
+    font-size: 17px;
     margin-bottom: 5px;
 }
 
@@ -95,6 +95,15 @@ form>button:hover {
     background-color: rgb(89, 71, 222,0.8);
 }
 
+.account{
+    display: flex;
+    flex-direction: row;
+    font-size: 14px;
+}
+
+.account>a{
+    color: #5947de;
+}
 
 @media screen and (min-width: 900px) {
     .registerForm {
