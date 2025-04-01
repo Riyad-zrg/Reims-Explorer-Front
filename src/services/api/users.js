@@ -1,4 +1,4 @@
-const BASE_URL = "localhost:8000/api";
+const BASE_URL = import.meta.env.VITE_API_PLATEFORM_URL;
 
 /**
  * Function to retrieve api users with optional URL parameters
@@ -34,16 +34,33 @@ export function getUserDetails(id) {
  * Get current user information if logged in
  * @returns {Promise<Response>|null} promise of user data if user is logged, else null
  */
-export function getMe() {
-  return fetch(`${BASE_URL}/me`, {
+export function getMyAccount() {
+  return fetch(`${BASE_URL}/myAccount`, {
     credentials: "include", // Permet de transmettre les cookies de session
   }).then((response) => {
     if (response.status === 401) {
       return null;
     }
     if (!response.ok && response.status !== 401) {
-      throw new Error("Erreur lors de la récupération des bookmarks");
+      throw new Error("Erreur lors de la récupération de l'utilisateur");
     }
     return response.json();
   });
+}
+
+/**
+ * return the login URL of the API
+ * @returns {string} the login URL
+ */
+export function loginURL() {
+  const redirectURL = window.location.href;
+  return `${BASE_URL}/login?redirect=${encodeURIComponent(redirectURL)}`;
+}
+
+/**
+ * return the logout URL of the API
+ * @returns {string} the logout URL
+ */
+export function logoutURL() {
+  return `${BASE_URL}/logout`;
 }
