@@ -119,7 +119,7 @@
     font-size: 20px;
     color: #ffffff;
     font-weight: 500;
-    background: #007bff;
+    background: #615fff;
     display:flex;
     border: 1px black solid ;
     align-items: center;
@@ -131,7 +131,7 @@
 }
 .custom-marker {
      position: relative;
-     background: #3388ff;
+     background: #615fff;
      color: white;
      border-radius: 50%;
      width: 24px;
@@ -146,7 +146,7 @@
 
 .custom-tooltip {
     background: white;
-    border: 1px solid #3388ff;
+    border: 1px solid #615fff;
     border-radius: 4px;
     padding: 2px 5px;
     font-size: 12px;
