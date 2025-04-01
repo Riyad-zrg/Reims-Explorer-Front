@@ -1,0 +1,109 @@
+.registerForm {
+    width: 100%;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+form{
+    background-color: #1F2937;
+    border-radius: 8px;
+    padding: 0 1rem
+}
+
+.reimsExpl{
+    display: flex;
+    flex-direction: column;
+    margin-top: 1rem;
+}
+
+.reimsExpl>h1{
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.trait
+{
+    margin: 0 auto 1rem auto;
+    width: 80%;
+    border-top: 1px solid #ffffff;
+}
+
+form{
+    margin: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+}
+
+form>h2 {
+    text-align: center;
+    margin: 1rem 0;
+    font-size: 20px;
+}
+
+.error {
+    color: #ff4a4a;
+    font-size: 14px;
+    text-align: center;
+}
+
+form>div {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+
+label {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #374151;
+    background-color: #111827;
+    color: #ffffff;
+    font-size: 14px;
+    width: 100%;
+}
+
+input:focus {
+    outline: none;
+    border-color: #5947de;
+    box-shadow: 0 0 5px rgba(89, 71, 222,0.5);
+}
+
+form>button {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background 0.3s ease-in-out;
+    margin-bottom: 1rem;
+    width: 80%;
+    border: 2px solid #5947de;
+
+}
+
+form>button:hover {
+    background-color: rgb(89, 71, 222,0.8);
+}
+
+
+@media screen and (min-width: 900px) {
+    .registerForm {
+        width: calc(800px + 12%);
+        margin: 0 auto;
+        justify-content: center;
+    }
+
+    .reimsExpl>h1{
+        margin-bottom: 2rem;
+    }
+}
