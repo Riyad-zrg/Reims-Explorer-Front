@@ -1,7 +1,7 @@
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
-import "/src/assets/css/Expedition.css";
+import "/src/assets/css/Exploration.css";
 import PropTypes from "prop-types";
 import L from "leaflet";
 import { useEffect } from "react";

@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import ExplorationMap from "./ExplorationMap.jsx";
-import "/src/assets/css/Expedition.css";
+import "/src/assets/css/Exploration.css";
 import Loading from "../Loading.jsx";
 import Navbar from "../home-page/Navbar.jsx";
 
