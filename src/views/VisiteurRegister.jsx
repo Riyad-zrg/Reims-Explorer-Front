@@ -14,7 +14,7 @@ function VisiteurRegister() {
   useEffect(() => {
     if (!visiteurData) return;
     postVisiteur(visiteurData).then(() => {
-      setLocation(`/login`);
+      setLocation("/");
     });
   }, [visiteurData, setLocation]);
 
