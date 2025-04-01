@@ -48,3 +48,35 @@ export function getId(selection) {
   const parts = selection.split("/");
   return parseInt(parts.at(-1), 10);
 }
+
+/**
+ * Fetches details of a specific enseigne by its ID.
+ * @param {string} id The ID of the enseigne to retrieve.
+ * @returns {Promise<Object>} A promise resolving to the enseigne details.
+ * @throws {Error} If the request fails.
+ */
+export function getEnseigneDetails(id) {
+  const url = `${BASE_URL}/enseignes/${id}`;
+  return fetch(url).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Erreur lors de la récupération de l'enseigne: ${id}`);
+    }
+    return response.json();
+  });
+}
+
+/**
+ * Fetches details of a specific lieu by its ID.
+ * @param {string} id The ID of the lieu to retrieve.
+ * @returns {Promise<Object>} A promise resolving to the lieu details.
+ * @throws {Error} If the request fails.
+ */
+export function getLieuDetails(id) {
+  const url = `${BASE_URL}/lieus/${id}`;
+  return fetch(url).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Erreur lors de la récupération du lieu: ${id}`);
+    }
+    return response.json();
+  });
+}
