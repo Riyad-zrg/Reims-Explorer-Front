@@ -84,3 +84,24 @@ export function getLieuDetails(id) {
     return response.json();
   });
 }
+
+/**
+ * Function to create a new exploration
+ * @param {Object} data The data of the exploration to create
+ * @returns {Promise<Response>} Json response
+ */
+export function postExploration(data) {
+  return fetch(`${BASE_URL}/explorations`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/id+json",
+    },
+    body: JSON.stringify(data),
+    credentials: "include",
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error("Erreur lors de la création de l'exploration");
+    }
+    return response.json();
+  });
+}
