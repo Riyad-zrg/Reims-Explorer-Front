@@ -2,6 +2,7 @@ import ExplorationForm from "../components/exploration/ExplorationForm.jsx";
 import { useEffect, useState, useContext } from "react";
 import { postExploration } from "../services/api/explorations.js";
 import { useLocation } from "wouter";
+import { ExplorationContext } from "../contexts/ExplorationContext.jsx";
 
 /**
  * ExplorationCreate Component
@@ -10,10 +11,13 @@ import { useLocation } from "wouter";
 export default function ExplorationCreate() {
   const [explorationData, setExplorationData] = useState({});
   const [, navigate] = useLocation();
+  const { setExplorationId } = useContext(ExplorationContext);
 
   useEffect(() => {
+    setExplorationId(null);
     if (Object.keys(explorationData).length !== 0) {
       postExploration(explorationData).then((response) => {
+        setExplorationId(response["@id"]);
         navigate("/swipe");
       });
     }
