@@ -8,6 +8,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import PropTypes from "prop-types";
 import { useCallback, useState } from "react";
+import { VisiteurContext } from "../../contexts/VisiteurContext.jsx";
 
 /**
  * Exploration form to create an exploration
@@ -18,6 +19,7 @@ import { useCallback, useState } from "react";
 export default function ExplorationForm({ onSubmit }) {
   const today = new Date().toISOString().split("T")[0];
   const [isLoading, setIsLoading] = useState(false);
+  const visiteur = useContext(VisiteurContext).visiteurData;
 
   const handleSubmit = useCallback(
     (event) => {
@@ -36,7 +38,7 @@ export default function ExplorationForm({ onSubmit }) {
       setIsLoading(false);
       event.target.reset();
     },
-    [onSubmit],
+    [onSubmit, visiteur],
   );
 
   return (
