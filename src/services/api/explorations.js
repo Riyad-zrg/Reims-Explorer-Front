@@ -24,11 +24,14 @@ export default function fetchAllExplorations(urlParams) {
 
 /**
  * Function to retrieve expedition details
- * @param {number} id user id
+ * @param {number} id exploration id
  * @returns {Promise<Response>} Json response
  */
 export function getExplorationDetails(id) {
-  return fetch(`${BASE_URL}/explorations/${id}`).then((response) => {
+  return fetch(`${BASE_URL}/explorations/${id}`, {
+    method: "GET",
+    credentials: "include",
+  }).then((response) => {
     if (!response.ok) {
       return response.text().then((text) => {
         throw new Error(
