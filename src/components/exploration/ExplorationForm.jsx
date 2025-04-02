@@ -177,6 +177,6 @@ export default function ExplorationForm({ onSubmit }) {
   );
 }
 
-ExplorationForm.PropTypes = {
+ExplorationForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
 };

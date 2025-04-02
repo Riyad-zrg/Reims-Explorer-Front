@@ -18,8 +18,6 @@ export default function Swipe() {
     }
   }, [explorationId, navigate]);
 
-  console.log("Exploration ID:", explorationId);
-
   return (
     <div>
       <h1>Swipe Page</h1>
