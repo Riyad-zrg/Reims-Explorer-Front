@@ -7,7 +7,7 @@ import {
   faWheelchair,
 } from "@fortawesome/free-solid-svg-icons";
 import PropTypes from "prop-types";
-import { useCallback, useState } from "react";
+import { useCallback, useContext, useState } from "react";
 import { VisiteurContext } from "../../contexts/VisiteurContext.jsx";
 
 /**
@@ -25,6 +25,20 @@ export default function ExplorationForm({ onSubmit }) {
     (event) => {
       event.preventDefault();
       setIsLoading(true);
+
+      const dateExplor = new Date(event.target.dateExplor.value);
+      const formattedDateExplor = new Date(
+        Date.UTC(
+          dateExplor.getFullYear(),
+          dateExplor.getMonth(),
+          dateExplor.getDate(),
+          0,
+          0,
+          0,
+          0,
+        ),
+      ).toISOString();
+
       const formData = {
         visiteur: `/api/visiteurs/${visiteur.id}`,
         dateExplor: formattedDateExplor,
@@ -58,6 +72,8 @@ export default function ExplorationForm({ onSubmit }) {
             type="number"
             name="nbPers"
             required
+            max="20"
+            min="1"
             placeholder="Nombre de personnes"
             className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
           />
