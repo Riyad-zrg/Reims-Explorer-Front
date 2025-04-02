@@ -6,10 +6,11 @@ import "../assets/css/RedirectComponent.css";
 /**
  * Inform the user that he is getting redirected
  * @param {Object} props Component props
+ * @param {string} props.text The message to display before redirection
  * @param {string} props.path The target path to redirect to
  * @returns {JSX.Element} the redirection page
  */
-function RedirectComponent({ path }) {
+function RedirectComponent({ text= "Redirection", path }) {
   const [, setLocation] = useLocation();
 
   useEffect(() => {
@@ -23,6 +24,7 @@ function RedirectComponent({ path }) {
       <h1>Reims Explorer</h1>
       <div className="trait"></div>
       <div className="message">
+        <div>{text},</div>
         <div>Redirection en cours...</div>
       </div>
     </div>
@@ -30,6 +32,7 @@ function RedirectComponent({ path }) {
 }
 
 RedirectComponent.propTypes = {
+  text: PropTypes.string,
   path: PropTypes.string,
 };
 
