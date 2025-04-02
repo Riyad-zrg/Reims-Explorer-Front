@@ -24,12 +24,13 @@ export default function ExplorationForm({ onSubmit }) {
       event.preventDefault();
       setIsLoading(true);
       const formData = {
-        nom: event.target.nom.value,
-        jour: event.target.jour.value,
-        heureDepart: event.target.heureDepart.value,
-        heureRetour: event.target.heureRetour.value,
+        visiteur: `/api/visiteurs/${visiteur.id}`,
+        dateExplor: formattedDateExplor,
+        nbPers: parseInt(event.target.nbPers.value, 10),
+        hDeb: parseInt(event.target.hDeb.value.split(":")[0], 10),
+        hFin: parseInt(event.target.hFin.value.split(":")[0], 10),
         restauration: event.target.restauration.checked,
-        mobiliteReduite: event.target.mobiliteReduite.checked,
+        PMR: event.target.PMR.checked,
       };
       onSubmit(formData);
       setIsLoading(false);
@@ -53,7 +54,7 @@ export default function ExplorationForm({ onSubmit }) {
         <div className="flex flex-row items-center">
           <input
             type="number"
-            name="nom"
+            name="nbPers"
             required
             placeholder="Nombre de personnes"
             className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
@@ -71,7 +72,7 @@ export default function ExplorationForm({ onSubmit }) {
         <div className="flex flex-row items-center">
           <input
             type="date"
-            name="jour"
+            name="dateExplor"
             required
             min={today}
             placeholder="jj/mm/aaaa"
@@ -90,7 +91,7 @@ export default function ExplorationForm({ onSubmit }) {
         <div className="flex flex-row items-center">
           <input
             type="time"
-            name="heureDepart"
+            name="hDeb"
             required
             placeholder="Heure de départ"
             className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
@@ -108,7 +109,7 @@ export default function ExplorationForm({ onSubmit }) {
         <div className="flex flex-row items-center">
           <input
             type="time"
-            name="heureRetour"
+            name="hFin"
             required
             placeholder="Heure de retour"
             className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
@@ -136,7 +137,7 @@ export default function ExplorationForm({ onSubmit }) {
       <div className="flex flex-row mb-4 w-full gap-1 relative items-center">
         <input
           type="checkbox"
-          name="mobiliteReduite"
+          name="PMR"
           className="form-checkbox h-5 w-5 text-indigo-600 dark:text-indigo-400"
         />
         <FontAwesomeIcon
