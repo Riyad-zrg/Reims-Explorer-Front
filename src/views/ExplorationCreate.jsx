@@ -1,10 +1,24 @@
 import ExplorationForm from "../components/exploration/ExplorationForm.jsx";
+import { useEffect, useState, useContext } from "react";
+import { postExploration } from "../services/api/explorations.js";
+import { useLocation } from "wouter";
 
 /**
  * ExplorationCreate Component
  * @returns {JSX.Element} ExplorationCreate
  */
 export default function ExplorationCreate() {
+  const [explorationData, setExplorationData] = useState({});
+  const [, navigate] = useLocation();
+
+  useEffect(() => {
+    if (Object.keys(explorationData).length !== 0) {
+      postExploration(explorationData).then((response) => {
+        navigate("/swipe");
+      });
+    }
+  }, [explorationData, navigate, setExplorationId]);
+
   return (
     <section className="bg-white dark:bg-gray-900 min-h-screen flex flex-col items-center">
       <div className="flex flex-col mt-4">
@@ -13,7 +27,7 @@ export default function ExplorationCreate() {
         </h1>
         <div className="trait mx-auto my-4 w-4/5 border-t border-gray-300 dark:border-gray-700"></div>
       </div>
-      <ExplorationForm />
+      <ExplorationForm onSubmit={setExplorationData} />
     </section>
   );
 }
