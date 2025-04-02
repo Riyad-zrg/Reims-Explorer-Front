@@ -94,13 +94,15 @@ export function postExploration(data) {
   return fetch(`${BASE_URL}/explorations`, {
     method: "POST",
     headers: {
-      "Content-Type": "application/id+json",
+      "Content-Type": "application/ld+json",
     },
     body: JSON.stringify(data),
     credentials: "include",
   }).then((response) => {
-    if (!response.ok) {
-      throw new Error("Erreur lors de la création de l'exploration");
+    if (response.status !== 201) {
+      throw new Error(
+        `Erreur lors de la création de l'exploration ${response.status}`,
+      );
     }
     return response.json();
   });
