@@ -1,30 +1,53 @@
-import { useLocation } from "wouter";
 import { useContext, useEffect, useState } from "react";
 import { postVisiteur } from "../services/api/users.js";
 import RegisterForm from "../components/visiteur/RegisterForm.jsx";
 import { VisiteurContext } from "../contexts/VisiteurContext.jsx";
+import RedirectComponent from "../components/RedirectComponent.jsx";
 
 /**
  * Visiteur register page
- * @returns {JSX.Element} the form to register
+ * @returns {JSX.Element} the form to register, or a redirection
  */
 function VisiteurRegister() {
   const [visiteurData, setVisiteurData] = useState(null);
-  const [, setLocation] = useLocation();
   const visiteur = useContext(VisiteurContext);
+  const [shouldRedirect, setShouldRedirect] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
+  // visiteur context, if not null redirect to /
   useEffect(() => {
-    if (!visiteurData) return;
-    postVisiteur(visiteurData).then(() => {
-      setLocation("/");
-    });
-  }, [visiteurData, setLocation]);
+    if (visiteur.visiteurData) {
+      setShouldRedirect(true);
+      setIsLoading(false); // !!!! order matters
+    } else if (visiteur.visiteurData === null) {
+      setIsLoading(false);
+    }
+  }, [visiteur]);
 
-  if (visiteur.visiteurData) {
-    setLocation("/");
-    // should redirect to profile when implemented
+  // after creating account, redirect to /
+  useEffect(() => {
+    if (visiteurData && !visiteur?.visiteurData) {
+      setIsLoading(true);
+      postVisiteur(visiteurData)
+        .then(() => setShouldRedirect(true))
+        .finally(() => setIsLoading(false));
+    }
+  }, [visiteurData, visiteur]);
+
+  if (isLoading) {
+    return <></>;
+    // add a loader
   }
-  return <RegisterForm onSubmit={(data) => setVisiteurData(data)} />;
+
+  return (
+    <section>
+      {shouldRedirect ? (
+        <RedirectComponent path="/" />
+      ) : (
+        <RegisterForm onSubmit={(data) => setVisiteurData(data)} />
+      )}
+    </section>
+  );
 }
 
 export default VisiteurRegister;
