@@ -13,10 +13,12 @@ function VisiteurRegister() {
   const visiteur = useContext(VisiteurContext);
   const [shouldRedirect, setShouldRedirect] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [message, setMessage] = useState();
 
   // visiteur context, if not null redirect to /
   useEffect(() => {
     if (visiteur.visiteurData) {
+      setMessage("Vous êtes déjà connecté");
       setShouldRedirect(true);
       setIsLoading(false); // !!!! order matters
     } else if (visiteur.visiteurData === null) {
@@ -29,7 +31,10 @@ function VisiteurRegister() {
     if (visiteurData && !visiteur?.visiteurData) {
       setIsLoading(true);
       postVisiteur(visiteurData)
-        .then(() => setShouldRedirect(true))
+        .then(() => {
+          setMessage("Compte créé avec succès");
+          setShouldRedirect(true);
+        })
         .finally(() => setIsLoading(false));
     }
   }, [visiteurData, visiteur]);
@@ -42,7 +47,7 @@ function VisiteurRegister() {
   return (
     <section>
       {shouldRedirect ? (
-        <RedirectComponent path="/" />
+        <RedirectComponent text={message} path="/" />
       ) : (
         <RegisterForm onSubmit={(data) => setVisiteurData(data)} />
       )}
