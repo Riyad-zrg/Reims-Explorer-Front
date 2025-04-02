@@ -103,44 +103,33 @@ export default function ExplorationCreate() {
             />
           </div>
         </div>
-        <div className="flex flex-row mb-4 w-full gap-1 relative">
-          <div className="flex items-center">
-            <input
-              type="checkbox"
-              name="restauration"
-              className="form-checkbox h-5 w-5 text-indigo-600 dark:text-indigo-400"
-            />
-            <FontAwesomeIcon
-              icon={faUtensils}
-              className="ml-2 text-gray-900 dark:text-white"
-            />
-            <label className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">
-              Restauration
-            </label>
-          </div>
+        <div className="flex flex-row mb-4 w-full gap-1 relative items-center">
+          <input
+            type="checkbox"
+            name="restauration"
+            className="form-checkbox h-5 w-5 text-indigo-600 dark:text-indigo-400"
+          />
+          <FontAwesomeIcon
+            icon={faUtensils}
+            className="ml-2 text-gray-900 dark:text-white"
+          />
+          <label className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">
+            Restauration
+          </label>
         </div>
-        <div className="flex flex-row mb-4 w-full gap-1 relative">
-          <div className="flex items-center">
-            <input
-              type="checkbox"
-              name="mobilite_reduite"
-              className="form-checkbox h-5 w-5 text-indigo-600 dark:text-indigo-400"
-            />
-            <FontAwesomeIcon
-              icon={faWheelchair}
-              className="ml-2 text-gray-900 dark:text-white"
-            />
-            <label className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">
-              Accès pour mobilité réduite
-            </label>
-          </div>
-        </div>
-        <div className="account flex flex-row text-sm mb-4 text-gray-900 dark:text-white">
-          Déjà un compte ? &nbsp;{" "}
-          <a href={loginURL()} className="text-indigo-600 dark:text-indigo-400">
-            {" "}
-            Se connecter
-          </a>
+        <div className="flex flex-row mb-4 w-full gap-1 relative items-center">
+          <input
+            type="checkbox"
+            name="mobilite_reduite"
+            className="form-checkbox h-5 w-5 text-indigo-600 dark:text-indigo-400"
+          />
+          <FontAwesomeIcon
+            icon={faWheelchair}
+            className="ml-2 text-gray-900 dark:text-white"
+          />
+          <label className="ml-2 text-lg font-semibold text-gray-900 dark:text-white">
+            Accès pour mobilité réduite
+          </label>
         </div>
       </form>
     </section>
