@@ -29,7 +29,13 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 w-full bg-black/50 flex items-center z-50 backdrop-blur-sm justify-between px-5">
-      <img src="/src/assets/img/logo.png" alt="logo" className="w-24 h-auto" />
+      <Link to="/">
+        <img
+          src="/src/assets/img/logo.png"
+          alt="logo"
+          className="w-24 h-auto"
+        />
+      </Link>
 
       <div
         className={`flex items-center flex-1 justify-center ${isOpen ? "flex flex-col absolute bg-black/95 w-full h-screen top-0 left-0 justify-center items-center backdrop-blur-md gap-6" : "hidden lg:flex lg:flex-row lg:gap-0"}`}
