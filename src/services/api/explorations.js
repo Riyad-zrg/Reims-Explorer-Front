@@ -12,6 +12,7 @@ export default function fetchAllExplorations(urlParams) {
       : `${BASE_URL}/explorations`,
     {
       method: "GET",
+      credentials: "include",
     },
   ).then((response) => {
     if (!response.ok) {
