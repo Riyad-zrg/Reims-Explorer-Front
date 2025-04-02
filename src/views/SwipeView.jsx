@@ -2,6 +2,7 @@ import SwipeCard from "../components/Swipe/SwipeCard.jsx";
 import SwipeCardSkeleton from "../components/Swipe/SwipeCardSkeleton.jsx";
 import { useEffect, useState } from "react";
 import fetchAllLieux from "../services/api/lieux.js";
+import SwipePage from "../components/Swipe/SwipePage.jsx";
 
 /**
  *
@@ -63,12 +64,5 @@ export default function SwipeView() {
       </div>
     );
   }
-
-  return (
-    <div className="flex flex-col items-center">
-      <SwipeCard lieu={lieuxData[currentIndex]} onClick={handleSwipe} />
-    </div>
-  );
+  return <SwipePage lieu={lieuxData[currentIndex]} onClick={handleSwipe} />;
 }
-
-SwipeView.propTypes = {};
