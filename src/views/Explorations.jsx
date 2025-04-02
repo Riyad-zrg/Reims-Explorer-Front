@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import fetchAllExplorations from "../services/api/explorations.js";
 import ExplorationList from "../components/exploration/ExplorationList.jsx";
+import Loading from "../components/Loading.jsx";
 
 /**
  * Explorations component
@@ -19,7 +20,11 @@ function Explorations() {
 
   let content;
   if (explorationsData.length === 0) {
-    content = <p>Loading...</p>;
+    content = (
+      <div className="flex items-center justify-center min-h-screen">
+        <Loading />
+      </div>
+    );
   } else if (explorationsData.member.length === 0) {
     content = <p>Vous n&apos;avez pas d&apos;explorations</p>;
   } else {
