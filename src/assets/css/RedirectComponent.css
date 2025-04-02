@@ -1,0 +1,33 @@
+.redirect {
+    flex-direction: column;
+    align-items: center;
+    background-color: #1F2937;
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    margin: 0;
+}
+
+.message > div {
+    margin: 0;
+    font-size: 20px;
+}
+
+.trait{
+    margin-bottom: 1rem;
+}
+
+.redirect h1 {
+    margin-bottom: 1rem;
+    font-size: 35px;
+
+}
+
+@media screen and (min-width: 900px) {
+    .trait {
+        margin-bottom: 3rem;
+    }
+}
+
+
+
