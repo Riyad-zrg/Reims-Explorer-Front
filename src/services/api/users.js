@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_PLATEFORM_URL;
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 /**
  * Function to retrieve api users with optional URL parameters
@@ -63,4 +63,25 @@ export function loginURL() {
  */
 export function logoutURL() {
   return `${BASE_URL}/logout`;
+}
+
+/**
+ * Creates a Visiteur account
+ * @param {JSON} data the data of the user
+ * @returns {Promise<Response>|null} promise of the created user's account
+ */
+export function postVisiteur(data) {
+  return fetch(`${BASE_URL}/register`, {
+    method: "POST",
+    credentials: "include",
+    body: JSON.stringify(data),
+    headers: {
+      "Content-Type": "application/ld+json",
+    },
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Création impossible, erreur ${response.status}`);
+    }
+    return response.json();
+  });
 }
