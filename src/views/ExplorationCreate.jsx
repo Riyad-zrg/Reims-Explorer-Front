@@ -28,7 +28,7 @@ export default function ExplorationCreate() {
         className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4 mx-4 flex flex-col justify-center items-center w-full max-w-3xl"
       >
         <h2 className="text-center my-4 text-xl font-semibold text-gray-900 dark:text-white">
-          Créez votre compte
+          Créez une exploration
         </h2>
         <div className="flex flex-col mb-4 w-full gap-1 relative">
           <label className="text-lg font-semibold text-gray-900 dark:text-white">
@@ -131,6 +131,12 @@ export default function ExplorationCreate() {
             Accès pour mobilité réduite
           </label>
         </div>
+        <button
+          type="submit"
+          className="bg-purple-700 text-white py-3 px-6 rounded-lg transition duration-300 ease-in-out mb-4 w-full sm:w-1/3 max-w-2xl border-3 border-purple-950 hover:bg-purple-900 uppercase font-bold"
+        >
+          Créer
+        </button>
       </form>
     </section>
   );
