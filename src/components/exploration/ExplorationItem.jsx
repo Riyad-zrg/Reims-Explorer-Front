@@ -9,7 +9,7 @@ import PropTypes from "prop-types";
 import { format, parseISO } from "date-fns";
 import { fr } from "date-fns/locale";
 import { useLocation } from "wouter";
-import { getId } from "../../services/api/explorations.js";
+import { getId } from "../../services/api/otherFunctions.js";
 
 /**
  * @typedef {Object} Exploration

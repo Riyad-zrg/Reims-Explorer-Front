@@ -1,6 +1,6 @@
 import ExplorationItem from "./ExplorationItem.jsx";
 import PropTypes from "prop-types";
-import { getId } from "../../services/api/explorations.js";
+import { getId } from "../../services/api/otherFunctions.js";
 
 /**
  * ExplorationList component
