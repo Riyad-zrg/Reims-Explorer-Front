@@ -1,7 +1,6 @@
 import PropTypes from "prop-types";
 import { useLocation } from "wouter";
 import { useEffect } from "react";
-import "../assets/css/RedirectComponent.css";
 
 /**
  * Inform the user that he is getting redirected
@@ -10,7 +9,7 @@ import "../assets/css/RedirectComponent.css";
  * @param {string} props.path The target path to redirect to
  * @returns {JSX.Element} the redirection page
  */
-function RedirectComponent({ text= "Redirection", path }) {
+function RedirectComponent({ text = "Redirection", path }) {
   const [, setLocation] = useLocation();
 
   useEffect(() => {
@@ -20,12 +19,16 @@ function RedirectComponent({ text= "Redirection", path }) {
   }, [path, setLocation]);
 
   return (
-    <div className="redirect  dark:bg-gray-900 min-h-screen">
-      <h1>Reims Explorer</h1>
-      <div className="trait"></div>
-      <div className="message">
-        <div>{text},</div>
-        <div>Redirection en cours...</div>
+    <div className="flex flex-col items-center bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-center p-8 min-h-screen w-full">
+      <h1 className="mb-4 text-4xl font-bold">Reims Explorer</h1>
+      <div className="w-full border-t border-gray-300 dark:border-gray-700 mb-4 lg:mb-12"></div>
+      <div className="flex flex-col justify-center items-center text-lg gap-2 h-full">
+        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+          {text}
+        </div>
+        <div className="text-lg font-semibold text-gray-900 dark:text-white">
+          Redirection en cours...
+        </div>
       </div>
     </div>
   );
