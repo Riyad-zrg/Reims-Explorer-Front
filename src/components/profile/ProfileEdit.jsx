@@ -1,0 +1,78 @@
+import React, { useState } from "react";
+
+/**
+ * ProfileEdit Component
+ *
+ * A form to edit the user's profile information.
+ * @param root0
+ * @param root0.onSave
+ * @param root0.onCancel
+ */
+function ProfileEdit({ onSave, onCancel }) {
+  const [username, setUsername] = useState("");
+  const [bio, setBio] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSave({ username, bio });
+  };
+
+  return (
+    <div className="w-full max-w-4xl bg-gray-800 p-6 rounded-lg shadow-lg mt-8 mx-auto">
+      <h2 className="text-gray-200 text-2xl font-semibold mb-6">
+        Modifier le profil
+      </h2>
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div>
+          <label
+            htmlFor="username"
+            className="block text-gray-200 font-medium mb-2"
+          >
+            Nom d'utilisateur
+          </label>
+          <input
+            id="username"
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            className="w-full p-3 border border-gray-600 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Entrez votre nom d'utilisateur"
+            required
+          />
+        </div>
+
+        <div>
+          <label htmlFor="bio" className="block text-gray-200 font-medium mb-2">
+            Bio
+          </label>
+          <textarea
+            id="bio"
+            value={bio}
+            onChange={(e) => setBio(e.target.value)}
+            className="w-full p-3 border border-gray-600 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Entrez votre bio"
+            required
+          />
+        </div>
+
+        <div className="flex justify-end gap-4">
+          <button
+            type="button"
+            onClick={onCancel}
+            className="bg-gray-500 hover:bg-gray-600 text-gray-200 font-semibold py-2 px-6 rounded-md"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-md"
+          >
+            Sauvegarder
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}
+
+export default ProfileEdit;
