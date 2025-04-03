@@ -7,7 +7,7 @@ import React from "react";
  */
 function UserInfoCard() {
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-4xl dark:bg-gray-800">
+    <div className="bg-white p-6 rounded-lg w-full max-w-4xl dark:bg-gray-800 dark:shadow-lg shadow-none">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
         <img
           src={userLogo}
