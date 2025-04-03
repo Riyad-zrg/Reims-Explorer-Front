@@ -35,7 +35,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 w-full ${
-        theme ? "bg-black/50 text-white" : "bg-white text-black"
+        theme ? "bg-black/50 text-white" : "bg-white text-black shadow-lg"
       } flex items-center z-50 backdrop-blur-sm justify-between px-5 transition-colors duration-300`}
     >
       <Link to="/">
