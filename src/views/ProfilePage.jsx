@@ -1,7 +1,7 @@
 import React from "react";
 import Navbar from "../components/Navbar";
-import UserInfoCard from "../components/UserInfoCard";
-import UserStatsCard from "../components/UserStatsCard";
+import UserInfoCard from "../components/profile/UserInfoCard.jsx";
+import UserStatsCard from "../components/profile/UserStatsCard.jsx";
 import Map from "../components/Map";
 
 /**
