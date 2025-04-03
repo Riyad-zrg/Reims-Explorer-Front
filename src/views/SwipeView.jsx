@@ -34,24 +34,17 @@ export default function SwipeView() {
     if (action === "like") {
       const updatedLieux = [...lieux, lieu];
       setLieux(updatedLieux);
-      console.log("Lieux ajoutés:", updatedLieux);
 
       if (explorationId) {
-        console.log("Exploration ID utilisé :", explorationId);
-
         // Transformation des lieux en enseignes (prenant uniquement le premier élément)
         const enseigneUrls = updatedLieux.flatMap((l) => {
           return l.enseigne ? [l.enseigne[0]] : []; // Prend seulement la première enseigne
         });
 
-        console.log("Première Enseigne URL :", enseigneUrls);
-
         patchExploration(explorationId, {
           enseigne: enseigneUrls,
         })
           .then(() => {
-            console.log("Exploration mise à jour avec succès");
-
             setCurrentIndex((prevIndex) => prevIndex + 1);
           })
           .catch((error) =>
@@ -60,7 +53,6 @@ export default function SwipeView() {
       }
     } else if (action === "dislike") {
       setCurrentIndex((prevIndex) => prevIndex + 1);
-      console.log("Lieu rejeté :", lieu["@id"]);
     }
   }
 
@@ -78,7 +70,6 @@ export default function SwipeView() {
       return lieux.find((a) => a["@id"] === id);
     },
   );
-  console.log(uniqueLieux);
   return (
     <>
       {isLastLieu ? (
