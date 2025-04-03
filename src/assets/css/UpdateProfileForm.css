@@ -101,7 +101,7 @@
         justify-content: center;
     }
 
-    form, .trait{
+    .visiteur-update-form, .trait{
         width: calc(800px + 12%);
     }
 
