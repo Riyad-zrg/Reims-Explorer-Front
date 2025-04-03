@@ -2,7 +2,11 @@ import userLogo from "../../assets/img/default-user-logo.png";
 import ProfileActions from "./ProfileActions.jsx";
 
 /**
+ * UserInfoCard Component
  *
+ * Displays the user's profile information, including their avatar, name, description, and actions.
+ * The component shows the user's logo, name, description, and a set of actions like editing and logging out.
+ * @returns {JSX.Element} A card displaying user information and actions.
  */
 function UserInfoCard() {
   return (
@@ -15,10 +19,10 @@ function UserInfoCard() {
         />
         <div className="text-center sm:text-left">
           <h2 className="text-black dark:text-white text-2xl sm:text-3xl font-bold mt-3 sm:mt-5">
-            Nom de l'utilisateur
+            Nom d'utilisateur
           </h2>
           <p className="text-gray-600 dark:text-gray-400 text-lg sm:text-xl mt-2">
-            Description de l'utilisateur
+            Description
           </p>
         </div>
       </div>
