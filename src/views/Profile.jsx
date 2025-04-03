@@ -1,13 +1,13 @@
 import React from "react";
 import Navbar from "../components/Navbar";
-import UserInfoCard from "../components/UserInfoCard";
-import UserStatsCard from "../components/UserStatsCard";
+import UserInfoCard from "../components/profile/UserInfoCard.jsx";
+import UserStatsCard from "../components/profile/UserStatsCard.jsx";
 import Map from "../components/Map";
 
 /**
  *
  */
-function ProfilePage() {
+function Profile() {
   return (
     <div className="bg-gray-900 min-h-screen overflow-hidden caret-transparent">
       <div className="h-20">
@@ -38,4 +38,4 @@ function ProfilePage() {
   );
 }
 
-export default ProfilePage;
+export default Profile;

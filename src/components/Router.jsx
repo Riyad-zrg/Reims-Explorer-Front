@@ -7,6 +7,7 @@ import VisiteurRegister from "../views/VisiteurRegister.jsx";
 import ExplorationDetailView from "../views/ExplorationDetailView.jsx";
 import ExplorationCreate from "../views/ExplorationCreate.jsx";
 import Swipe from "../views/Swipe.jsx";
+import Profile from "../views/Profile.jsx";
 
 /**
  * Create a Router component
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/test" component={ComponentPreview} />
       <Route path="/register" component={VisiteurRegister} />
       <Route path="/swipe" component={Swipe} />
+      <Route path="/profile" component={Profile} />
       <Route path="/exploration" component={Explorations} />
       <Route path="/exploration/create" component={ExplorationCreate} />
       <Route path="/exploration/:id" component={ExplorationDetailView} />

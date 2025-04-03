@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import AnimatedNumberCard from "./AnimatedNumberCard";
+import AnimatedNumberCard from "../AnimatedNumberCard.jsx";
 
 /**
  *
