@@ -1,8 +1,8 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import UserInfoCard from "../components/profile/UserInfoCard.jsx";
-import UserStatsCard from "../components/profile/UserStatsCard.jsx";
 import Map from "../components/Map";
+import AnimatedNumberCard from "../components/AnimatedNumberCard.jsx";
 
 /**
  *
@@ -18,9 +18,21 @@ function Profile() {
         <div className="w-full max-w-4xl p-6 bg-white rounded-lg shadow-lg dark:bg-gray-800">
           <UserInfoCard />
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-6">
-            <UserStatsCard number={120} text="Nb Expéditions" color="purple" />
-            <UserStatsCard number={85} text="Nb Km Parcourus" color="green" />
-            <UserStatsCard number={200} text="Nb Lieux visités" color="blue" />
+            <AnimatedNumberCard
+              number={120}
+              text="Nb Expéditions"
+              color="purple"
+            />
+            <AnimatedNumberCard
+              number={85}
+              text="Nb Km Parcourus"
+              color="green"
+            />
+            <AnimatedNumberCard
+              number={200}
+              text="Nb Lieux visités"
+              color="blue"
+            />
           </div>
         </div>
       </div>

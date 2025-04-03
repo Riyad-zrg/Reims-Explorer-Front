@@ -1,20 +1,22 @@
 import React, { useState } from "react";
+import PropTypes from "prop-types";
 
 /**
  * ProfileEdit Component
  *
  * A form to edit the user's profile information.
- * @param root0
- * @param root0.onSave
- * @param root0.onCancel
+ * @param {Object} props
+ * @param {Function} props.onSave A callback function that will be called when the profile is saved.
+ * @param {Function} props.onCancel A callback function that will be called when the edit action is canceled.
+ * @returns {JSX.Element} The ProfileEdit component.
  */
-function ProfileEdit({ onSave, onCancel }) {
+function ProfileEdit(props) {
   const [username, setUsername] = useState("");
   const [bio, setBio] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave({ username, bio });
+    props.onSave({ username, bio });
   };
 
   return (
@@ -67,7 +69,7 @@ function ProfileEdit({ onSave, onCancel }) {
           </button>
           <button
             type="button"
-            onClick={onCancel}
+            onClick={props.onCancel}
             className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-full"
           >
             Annuler
@@ -77,5 +79,10 @@ function ProfileEdit({ onSave, onCancel }) {
     </div>
   );
 }
+
+ProfileEdit.propTypes = {
+  onSave: PropTypes.func.isRequired,
+  onCancel: PropTypes.func.isRequired,
+};
 
 export default ProfileEdit;
