@@ -15,7 +15,7 @@ export default function HeroContent() {
         <h1 className="text-5xl md:text-8xl text-white font-bold uppercase text-center">
           Reims Explorer
         </h1>
-        <ButtonHomePage text="Explorer" />
+        <ButtonHomePage text="Explorer" to="/exploration/create" />
       </div>
     </div>
   );
