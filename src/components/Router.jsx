@@ -5,6 +5,7 @@ import { NotFound } from "../views/NotFound.jsx";
 import Explorations from "../views/Explorations.jsx";
 import VisiteurRegister from "../views/VisiteurRegister.jsx";
 import ExplorationDetailView from "../views/ExplorationDetailView.jsx";
+import VisiteurUpdate from "../views/VisiteurUpdate.jsx";
 import ExplorationCreate from "../views/ExplorationCreate.jsx";
 import Swipe from "../views/Swipe.jsx";
 import Profile from "../views/Profile.jsx";
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/exploration" component={Explorations} />
       <Route path="/exploration/create" component={ExplorationCreate} />
       <Route path="/exploration/:id" component={ExplorationDetailView} />
+      <Route path="/editProfile" component={VisiteurUpdate} />
       <Route component={NotFound} />
     </Switch>
   );
