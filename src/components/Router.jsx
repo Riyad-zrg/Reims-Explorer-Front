@@ -25,7 +25,6 @@ function Router() {
       <Route path="/exploration" component={Explorations} />
       <Route path="/exploration/create" component={ExplorationCreate} />
       <Route path="/exploration/:id" component={ExplorationDetailView} />
-      <Route path="/edit-profile" component={VisiteurUpdate} />
       <Route component={NotFound} />
     </Switch>
   );
