@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
+import { useContext } from "react";
+import { ThemeContext } from "../contexts/ThemeContext";
 
 /**
  * Navbar Component
@@ -12,7 +14,7 @@ import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
  */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false); // State to control menu open/close
-  const [isLightTheme, setIsLightTheme] = useState(false); // State for theme toggle
+  const { theme, toggleTheme } = useContext(ThemeContext); // Context for theme toggle
 
   useEffect(() => {
     /**
@@ -33,7 +35,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 w-full ${
-        isLightTheme ? "bg-white text-black" : "bg-black/50 text-white"
+        theme ? "bg-white text-black" : "bg-black/50 text-white"
       } flex items-center z-50 backdrop-blur-sm justify-between px-5 transition-colors duration-300`}
     >
       <Link to="/">
@@ -110,12 +112,11 @@ export default function Navbar() {
           </button>
         )}
 
-        {/* Theme toggle button */}
         <button
-          onClick={() => setIsLightTheme(!isLightTheme)}
+          onClick={toggleTheme}
           className="text-2xl transition-transform duration-300 hover:scale-110"
         >
-          <FontAwesomeIcon icon={isLightTheme ? faSun : faMoon} />
+          <FontAwesomeIcon icon={theme ? faSun : faMoon} />
         </button>
       </div>
     </header>
