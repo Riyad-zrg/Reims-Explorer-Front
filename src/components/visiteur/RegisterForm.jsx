@@ -1,5 +1,4 @@
 import { useState, useCallback } from "react";
-import "../../assets/css/RegisterForm.css";
 import PropTypes from "prop-types";
 import { loginURL } from "../../services/api/users.js";
 
@@ -45,16 +44,20 @@ function RegisterForm({ onSubmit }) {
   );
 
   return (
-    <section className="registerForm bg-white dark:bg-gray-900 min-h-screen">
-      <div className="reimsExpl">
-        <h1>Reims Explorer</h1>
-        <div className={"trait"}></div>
+    <section className="bg-white dark:bg-gray-900 flex flex-col items-center w-full">
+      <div className="flex flex-col mt-4">
+        <h1 className="text-center text-4xl font-bold text-gray-900 dark:text-white">
+          Reims Explorer
+        </h1>
+        <div className="trait mx-auto my-4 w-4/5 border-t border-gray-300 dark:border-gray-700"></div>
       </div>
-      <form onSubmit={handleSubmit}>
-        <h2>Créez votre compte</h2>
-        <div>
-          <label>Nom :</label>
-          <input type="text" name="nom" required />
+      <form
+        onSubmit={handleSubmit}
+        className="bg-gray-100 dark:bg-gray-800 rounded-lg p-4 mx-4 flex flex-col justify-center items-center w-full max-w-3xl"
+      >
+        <h2 className="text-center my-4 text-xl font-semibold text-gray-900 dark:text-white">
+          Créez votre compte
+        </h2>
         <div className="flex flex-col mb-4 w-full gap-1 relative">
           <label className="text-lg font-semibold text-gray-900 dark:text-white">
             Nom :
