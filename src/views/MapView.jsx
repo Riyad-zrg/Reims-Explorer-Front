@@ -11,6 +11,9 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import fetchAllLieux from "../services/api/lieux";
 import fetchAllRestaurants from "../services/api/restaurants";
+import { getId } from "../services/api/otherFunctions.js";
+
+const { Overlay } = LayersControl;
 
 /**
  * Map component to display a map with markers for lieux and restaurants.
@@ -39,6 +42,32 @@ export default function MapView() {
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
+      <LayersControl position="topright">
+        <Overlay name="🗺️ Lieux" checked={true}>
+          <LayerGroup>
+            {lieux.map((lieu) => (
+              <Marker
+                key={getId(lieu["@id"])}
+                position={[lieu.latitude, lieu.longitude]}
+              >
+                <Popup>{lieu.nom}</Popup>
+              </Marker>
+            ))}
+          </LayerGroup>
+        </Overlay>
+        <Overlay name="🍽️ Restaurants" checked={true}>
+          <LayerGroup>
+            {restaurants.map((restaurant) => (
+              <Marker
+                key={getId(restaurant["@id"])}
+                position={[restaurant.latitude, restaurant.longitude]}
+              >
+                <Popup>{restaurant.nom}</Popup>
+              </Marker>
+            ))}
+          </LayerGroup>
+        </Overlay>
+      </LayersControl>
     </MapContainer>
   );
 }
