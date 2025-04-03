@@ -4,7 +4,6 @@ import Navbar from "../home-page/Navbar.jsx";
 /**
  * SwipeComplete component displays a summary of an exploration session.
  * It shows a list of liked places and provides a link to start a new exploration.
- * @component
  * @param {Object} props Component properties.
  * @param {string} props.explorationId The unique identifier of the exploration.
  * @param {Array} props.likedLieux The list of liked places, each containing an ID, name, and description.
