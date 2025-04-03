@@ -12,6 +12,7 @@ export default function fetchAllExplorations(urlParams) {
       : `${BASE_URL}/explorations`,
     {
       method: "GET",
+      credentials: "include",
     },
   ).then((response) => {
     if (!response.ok) {
@@ -23,11 +24,14 @@ export default function fetchAllExplorations(urlParams) {
 
 /**
  * Function to retrieve expedition details
- * @param {number} id user id
+ * @param {number} id exploration id
  * @returns {Promise<Response>} Json response
  */
 export function getExplorationDetails(id) {
-  return fetch(`${BASE_URL}/explorations/${id}`).then((response) => {
+  return fetch(`${BASE_URL}/explorations/${id}`, {
+    method: "GET",
+    credentials: "include",
+  }).then((response) => {
     if (!response.ok) {
       return response.text().then((text) => {
         throw new Error(
@@ -76,6 +80,29 @@ export function getLieuDetails(id) {
   return fetch(url).then((response) => {
     if (!response.ok) {
       throw new Error(`Erreur lors de la récupération du lieu: ${id}`);
+    }
+    return response.json();
+  });
+}
+
+/**
+ * Function to create a new exploration
+ * @param {Object} data The data of the exploration to create
+ * @returns {Promise<Response>} Json response
+ */
+export function postExploration(data) {
+  return fetch(`${BASE_URL}/explorations`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/ld+json",
+    },
+    body: JSON.stringify(data),
+    credentials: "include",
+  }).then((response) => {
+    if (response.status !== 201) {
+      throw new Error(
+        `Erreur lors de la création de l'exploration ${response.status}`,
+      );
     }
     return response.json();
   });
