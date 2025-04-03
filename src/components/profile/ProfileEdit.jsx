@@ -18,15 +18,15 @@ function ProfileEdit({ onSave, onCancel }) {
   };
 
   return (
-    <div className="w-full max-w-4xl bg-gray-800 p-6 rounded-lg shadow-lg mt-8 mx-auto">
-      <h2 className="text-gray-200 text-2xl font-semibold mb-6">
+    <div className="w-full max-w-4xl bg-white p-6 rounded-lg shadow-lg mt-8 mx-auto dark:bg-gray-800">
+      <h2 className="text-black dark:text-gray-200 text-2xl font-semibold mb-6">
         Modifier le profil
       </h2>
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
           <label
             htmlFor="username"
-            className="block text-gray-200 font-medium mb-2"
+            className="block text-black dark:text-gray-200 font-medium mb-2"
           >
             Nom d'utilisateur
           </label>
@@ -35,39 +35,42 @@ function ProfileEdit({ onSave, onCancel }) {
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full p-3 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-600 rounded-md text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Entrez votre nom d'utilisateur"
             required
           />
         </div>
 
         <div>
-          <label htmlFor="bio" className="block text-gray-200 font-medium mb-2">
+          <label
+            htmlFor="bio"
+            className="block text-black dark:text-gray-200 font-medium mb-2"
+          >
             Bio
           </label>
           <textarea
             id="bio"
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full p-3 border border-gray-600 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-600 rounded-md text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Entrez votre bio"
-            required
+            rows="4"
           />
         </div>
 
-        <div className="flex justify-end gap-4">
+        <div className="flex gap-4">
+          <button
+            type="submit"
+            className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full"
+          >
+            Sauvegarder
+          </button>
           <button
             type="button"
             onClick={onCancel}
-            className="bg-gray-500 hover:bg-gray-600 text-gray-200 font-semibold py-2 px-6 rounded-md"
+            className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-full"
           >
             Annuler
-          </button>
-          <button
-            type="submit"
-            className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-md"
-          >
-            Sauvegarder
           </button>
         </div>
       </form>

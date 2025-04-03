@@ -9,13 +9,13 @@ import Map from "../components/Map";
  */
 function Profile() {
   return (
-    <div className="bg-gray-900 min-h-screen overflow-hidden caret-transparent">
+    <div className="min-h-screen overflow-hidden caret-transparent dark:bg-gray-900 bg-white">
       <div className="h-20">
         <Navbar />
       </div>
 
       <div className="flex flex-col justify-center items-center px-4 sm:px-8 lg:px-16">
-        <div className="w-full max-w-4xl p-6 bg-gray-800 rounded-lg shadow-lg">
+        <div className="w-full max-w-4xl p-6 bg-white rounded-lg shadow-lg dark:bg-gray-800">
           <UserInfoCard />
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-6">
             <UserStatsCard number={120} text="Nb Expéditions" color="purple" />
@@ -30,7 +30,7 @@ function Profile() {
           <Map
             lieux={[{ latitude: 49.25343, longitude: 4.032837, nom: "Test" }]}
             height={500}
-            className="w-full rounded-lg shadow-lg"
+            className="w-full rounded-lg shadow-lg dark:bg-gray-800"
           />
         </div>
       </div>
