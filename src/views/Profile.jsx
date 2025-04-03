@@ -10,7 +10,7 @@ import Map from "../components/Map";
 function Profile() {
   return (
     <div className="min-h-screen overflow-hidden caret-transparent dark:bg-gray-900 bg-white">
-      <div className="h-20">
+      <div className="h-20 mb-10">
         <Navbar />
       </div>
 
