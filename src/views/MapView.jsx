@@ -11,9 +11,17 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import fetchAllLieux from "../services/api/lieux";
 import fetchAllRestaurants from "../services/api/restaurants";
+import restaurantIconUrl from "../assets/img/restaurant.png";
 import { getId } from "../services/api/otherFunctions.js";
 
 const { Overlay } = LayersControl;
+
+const restaurantIcon = new L.Icon({
+  iconUrl: restaurantIconUrl,
+  iconSize: [40, 40],
+  iconAnchor: [10, 40],
+  popupAnchor: [10, -34],
+});
 
 /**
  * Map component to display a map with markers for lieux and restaurants.
@@ -61,6 +69,7 @@ export default function MapView() {
               <Marker
                 key={getId(restaurant["@id"])}
                 position={[restaurant.latitude, restaurant.longitude]}
+                icon={restaurantIcon}
               >
                 <Popup>{restaurant.nom}</Popup>
               </Marker>
