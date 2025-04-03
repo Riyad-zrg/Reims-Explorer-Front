@@ -16,18 +16,28 @@ import PropTypes from "prop-types";
 function ProfileActions({ onLogoutClick }) {
   const [isEditing, setIsEditing] = useState(false);
 
-  const handleEditClick = () => {
+  /**
+   *
+   */
+  function handleEditClick() {
     setIsEditing(true);
-  };
+  }
 
-  const handleCancelEdit = () => {
+  /**
+   *
+   */
+  function handleCancelEdit() {
     setIsEditing(false);
-  };
+  }
 
-  const handleSaveProfile = (newProfileData) => {
+  /**
+   *
+   * @param newProfileData
+   */
+  function handleSaveProfile(newProfileData) {
     console.log("Profile saved:", newProfileData);
     setIsEditing(false);
-  };
+  }
 
   return (
     <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-4 mt-6">
