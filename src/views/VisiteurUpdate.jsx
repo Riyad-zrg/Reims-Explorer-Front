@@ -18,7 +18,7 @@ function VisiteurUpdate() {
 
   // connection verify
   useEffect(() => {
-    if (!visiteur.visiteurData) {
+    if (!visiteur) {
       setIsLoading(true);
       return;
     }
