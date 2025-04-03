@@ -66,7 +66,7 @@ export function getEnseigneDetails(id) {
  * @throws {Error} If the request fails.
  */
 export function getLieuDetails(id) {
-  const url = `${BASE_URL}/lieus/${id}`;
+  const url = `${BASE_URL}/lieux/${id}`;
   return fetch(url).then((response) => {
     if (!response.ok) {
       throw new Error(`Erreur lors de la récupération du lieu: ${id}`);
