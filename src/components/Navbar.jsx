@@ -35,7 +35,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 w-full ${
-        theme ? "bg-white text-black" : "bg-black/50 text-white"
+        theme ? "bg-black/50 text-white" : "bg-white text-black"
       } flex items-center z-50 backdrop-blur-sm justify-between px-5 transition-colors duration-300`}
     >
       <Link to="/">
@@ -116,7 +116,7 @@ export default function Navbar() {
           onClick={toggleTheme}
           className="text-2xl transition-transform duration-300 hover:scale-110"
         >
-          <FontAwesomeIcon icon={theme ? faSun : faMoon} />
+          <FontAwesomeIcon icon={theme ? faMoon : faSun} />
         </button>
       </div>
     </header>
