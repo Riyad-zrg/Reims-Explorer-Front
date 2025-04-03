@@ -11,16 +11,18 @@ import SwipeMap from "./SwipeMap.jsx";
 import SwipeRating from "./SwipeRating.jsx";
 
 /**
- *
- * @param root0
- * @param root0.lieu
- * @param root0.onClick
+ * SwipeCard component
+ * @param {Object} props props component's customisable properties
+ * @param {lieu} props.lieu Lieu object
+ * @param {Function} props.onClick Function to handle click events
+ * @returns {JSX.Element} SwipeCard
  */
 export default function SwipeCard({ lieu, onClick }) {
   const [showMap, setShowMap] = useState(false);
 
   /**
-   *
+   * Toggle between map and image view
+   * @returns {void}
    */
   function toggleView() {
     setShowMap(!showMap);
