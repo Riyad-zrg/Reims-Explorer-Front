@@ -1,4 +1,5 @@
 import { useCallback } from "react";
+import "../../assets/css/UpdateProfileForm.css";
 import PropTypes from "prop-types";
 
 /**
