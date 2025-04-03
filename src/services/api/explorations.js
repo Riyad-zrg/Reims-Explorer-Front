@@ -66,7 +66,7 @@ export function getEnseigneDetails(id) {
  * @throws {Error} If the request fails.
  */
 export function getLieuDetails(id) {
-  const url = `${BASE_URL}/lieus/${id}`;
+  const url = `${BASE_URL}/lieux/${id}`;
   return fetch(url).then((response) => {
     if (!response.ok) {
       throw new Error(`Erreur lors de la récupération du lieu: ${id}`);
@@ -92,6 +92,36 @@ export function postExploration(data) {
     if (response.status !== 201) {
       throw new Error(
         `Erreur lors de la création de l'exploration ${response.status}`,
+      );
+    }
+    return response.json();
+  });
+}
+
+/**
+ * Met à jour une exploration existante
+ * @param {string} explorationId L'ID de l'exploration à mettre à jour
+ * @param {Object} data Les données à mettre à jour
+ * @returns {Promise<Object>} - La réponse JSON
+ */
+export function patchExploration(explorationId, data) {
+  const apiUrl = explorationId.startsWith("/api/")
+    ? `${BASE_URL}${explorationId.replace("/api/", "/")}`
+    : `${BASE_URL}/api/explorations/${explorationId}`;
+
+  console.log("URL finale utilisée :", apiUrl);
+
+  return fetch(apiUrl, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/merge-patch+json",
+    },
+    body: JSON.stringify(data),
+    credentials: "include",
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error(
+        `Erreur lors de la mise à jour de l'exploration (Code: ${response.status})`,
       );
     }
     return response.json();

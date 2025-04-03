@@ -3,6 +3,7 @@ import { useEffect, useState, useContext } from "react";
 import { postExploration } from "../services/api/explorations.js";
 import { useLocation } from "wouter";
 import { ExplorationContext } from "../contexts/ExplorationContext.jsx";
+import Navbar from "../components/home-page/Navbar.jsx";
 
 /**
  * ExplorationCreate Component
@@ -11,27 +12,28 @@ import { ExplorationContext } from "../contexts/ExplorationContext.jsx";
 export default function ExplorationCreate() {
   const [explorationData, setExplorationData] = useState({});
   const [, navigate] = useLocation();
-  const { setExplorationId } = useContext(ExplorationContext);
+  const { setExplorationId, lieux } = useContext(ExplorationContext);
 
   useEffect(() => {
     setExplorationId(null);
     if (Object.keys(explorationData).length !== 0) {
-      postExploration(explorationData).then((response) => {
+      const dataWithLieux = { ...explorationData, lieux };
+      postExploration(dataWithLieux).then((response) => {
         setExplorationId(response["@id"]);
         navigate("/swipe");
       });
     }
-  }, [explorationData, navigate, setExplorationId]);
+  }, [explorationData, navigate, setExplorationId, lieux]);
 
   return (
-    <section className="bg-white dark:bg-gray-900 min-h-screen flex flex-col items-center">
-      <div className="flex flex-col mt-4">
-        <h1 className="text-center text-4xl font-bold text-gray-900 dark:text-white">
-          Reims Explorer
-        </h1>
-        <div className="trait mx-auto my-4 w-4/5 border-t border-gray-300 dark:border-gray-700"></div>
-      </div>
-      <ExplorationForm onSubmit={setExplorationData} />
-    </section>
+    <div>
+      <Navbar />
+      <section className="bg-white dark:bg-gray-900 min-h-screen flex flex-col items-center justify-center">
+        <div className="flex flex-col mt-4">
+          <div className="trait mx-auto my-4 w-4/5 border-t border-gray-300 dark:border-gray-700"></div>
+        </div>
+        <ExplorationForm onSubmit={setExplorationData} />
+      </section>
+    </div>
   );
 }
