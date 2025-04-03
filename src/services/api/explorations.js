@@ -97,3 +97,33 @@ export function postExploration(data) {
     return response.json();
   });
 }
+
+/**
+ * Met à jour une exploration existante
+ * @param {string} explorationId L'ID de l'exploration à mettre à jour
+ * @param {Object} data Les données à mettre à jour
+ * @returns {Promise<Object>} - La réponse JSON
+ */
+export function patchExploration(explorationId, data) {
+  const apiUrl = explorationId.startsWith("/api/")
+    ? `${BASE_URL}${explorationId.replace("/api/", "/")}`
+    : `${BASE_URL}/api/explorations/${explorationId}`;
+
+  console.log("URL finale utilisée :", apiUrl);
+
+  return fetch(apiUrl, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/merge-patch+json",
+    },
+    body: JSON.stringify(data),
+    credentials: "include",
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error(
+        `Erreur lors de la mise à jour de l'exploration (Code: ${response.status})`,
+      );
+    }
+    return response.json();
+  });
+}
