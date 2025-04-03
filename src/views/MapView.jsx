@@ -9,6 +9,8 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import fetchAllLieux from "../services/api/lieux";
+import fetchAllRestaurants from "../services/api/restaurants";
 
 /**
  * Map component to display a map with markers for lieux and restaurants.
@@ -17,6 +19,15 @@ import "leaflet/dist/leaflet.css";
 export default function MapView() {
   const [lieux, setLieux] = useState([]);
   const [restaurants, setRestaurants] = useState([]);
+
+  useEffect(() => {
+    fetchAllLieux()
+      .then((lieuxData) => setLieux(lieuxData.member))
+      .catch(console.error);
+    fetchAllRestaurants()
+      .then((restaurantsData) => setRestaurants(restaurantsData.member))
+      .catch(console.error);
+  }, []);
 
   return (
     <MapContainer
