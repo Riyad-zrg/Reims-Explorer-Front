@@ -1,10 +1,17 @@
 import React, { useState } from "react";
 import ProfileEdit from "./ProfileEdit.jsx";
+import PropTypes from "prop-types";
 
 /**
+ * ProfileActions Component
  *
- * @param root0
- * @param root0.onLogoutClick
+ * Displays buttons to modify the user profile and logout.
+ * If the user clicks the "Edit Profile" button, a form to edit the profile is shown.
+ * If the user clicks the "Save" button in the edit form, the profile is saved.
+ * A "Logout" button is also available to log out of the application.
+ * @param {Object} props
+ * @param {Function} props.onLogoutClick A callback function that will be called when the logout button is clicked.
+ * @returns {JSX.Element} A set of buttons for editing the profile and logging out.
  */
 function ProfileActions({ onLogoutClick }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -38,12 +45,16 @@ function ProfileActions({ onLogoutClick }) {
             onClick={onLogoutClick}
             className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full"
           >
-            Déconnexion
+            Se déconnecter
           </button>
         </>
       )}
     </div>
   );
 }
+
+ProfileActions.propTypes = {
+  onLogoutClick: PropTypes.func.isRequired,
+};
 
 export default ProfileActions;
