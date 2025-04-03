@@ -1,17 +1,19 @@
-import SwipeCard from "../components/Swipe/SwipeCard.jsx";
+import { useEffect, useState, useContext } from "react";
 import SwipeCardSkeleton from "../components/Swipe/SwipeCardSkeleton.jsx";
-import { useEffect, useState } from "react";
 import fetchAllLieux from "../services/api/lieux.js";
 import SwipePage from "../components/Swipe/SwipePage.jsx";
+import { ExplorationContext } from "../contexts/ExplorationContext.jsx";
+import { patchExploration } from "../services/api/explorations.js";
+import Loading from "../components/Loading.jsx";
 
 /**
- *
+ * SwipeView Component
+ * @returns {JSX.Element} SwipeView
  */
 export default function SwipeView() {
   const [lieuxData, setLieuxData] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [liked, setLiked] = useState([]);
-  const [disliked, setDisliked] = useState([]);
+  const { explorationId, lieux, setLieux } = useContext(ExplorationContext);
 
   useEffect(() => {
     fetchAllLieux().then((json) => {
@@ -20,49 +22,62 @@ export default function SwipeView() {
   }, []);
 
   /**
-   *
-   * @param lieuId
-   * @param action
+   * Handle swipe action
+   * @param {string} lieuId The ID of the lieu
+   * @param {string} action The action performed (like or dislike)
    */
   function handleSwipe(lieuId, action) {
     const lieu = lieuxData.find((l) => l["@id"] === lieuId);
     if (!lieu) return;
 
     if (action === "like") {
-      setLiked([...liked, lieu]);
-    } else if (action === "dislike") {
-      setDisliked([...disliked, lieu]);
+      const updatedLieux = [...lieux, lieu];
+      setLieux(updatedLieux);
+
+      if (explorationId) {
+        console.log("Exploration ID utilisé :", explorationId);
+
+        // Transformation des lieux en enseignes (prenant uniquement le premier élément)
+        const enseigneUrls = updatedLieux.flatMap((l) => {
+          return l.enseigne ? [l.enseigne[0]] : []; // Prend seulement la première enseigne
+        });
+
+        console.log("Première Enseigne URL :", enseigneUrls);
+
+        patchExploration(explorationId, {
+          enseigne: enseigneUrls,
+        })
+          .then(() => {
+            console.log("Exploration mise à jour avec succès");
+
+            setCurrentIndex((prevIndex) => prevIndex + 1);
+          })
+          .catch((error) =>
+            console.error("Erreur lors de la mise à jour :", error),
+          );
+      }
     }
-
-    setCurrentIndex((prevIndex) => prevIndex + 1);
   }
 
-  if (lieuxData === null) {
+  if (!lieuxData.length) {
     return (
-      <div className="flex flex-col items-center">
-        <SwipeCardSkeleton />
+      <div className="flex items-center justify-center min-h-screen">
+        <Loading />
       </div>
     );
   }
 
-  if (currentIndex >= lieuxData.length) {
-    return (
-      <div className="text-center">
-        <p>Fin des lieux à swiper !</p>
-        <h2>Likes ({liked.length})</h2>
-        <ul>
-          {liked.map((lieu) => (
-            <li key={lieu["@id"]}>{lieu.nom}</li>
-          ))}
-        </ul>
-        <h2>Dislikes ({disliked.length})</h2>
-        <ul>
-          {disliked.map((lieu) => (
-            <li key={lieu["@id"]}>{lieu.nom}</li>
-          ))}
-        </ul>
-      </div>
-    );
-  }
-  return <SwipePage lieu={lieuxData[currentIndex]} onClick={handleSwipe} />;
+  const isLastLieu = currentIndex >= lieuxData.length;
+
+  return (
+    <>
+      {isLastLieu ? (
+        <div className="flex flex-col items-center">
+          <p>Vous avez vu tous les lieux !</p>
+        </div>
+      ) : (
+        <SwipePage lieu={lieuxData[currentIndex]} onClick={handleSwipe} />
+      )}
+    </>
+  );
 }

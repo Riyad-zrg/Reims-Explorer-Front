@@ -11,17 +11,18 @@ import { ExplorationContext } from "../contexts/ExplorationContext.jsx";
 export default function ExplorationCreate() {
   const [explorationData, setExplorationData] = useState({});
   const [, navigate] = useLocation();
-  const { setExplorationId } = useContext(ExplorationContext);
+  const { setExplorationId, lieux } = useContext(ExplorationContext);
 
   useEffect(() => {
     setExplorationId(null);
     if (Object.keys(explorationData).length !== 0) {
-      postExploration(explorationData).then((response) => {
+      const dataWithLieux = { ...explorationData, lieux };
+      postExploration(dataWithLieux).then((response) => {
         setExplorationId(response["@id"]);
         navigate("/swipe");
       });
     }
-  }, [explorationData, navigate, setExplorationId]);
+  }, [explorationData, navigate, setExplorationId, lieux]);
 
   return (
     <section className="bg-white dark:bg-gray-900 min-h-screen flex flex-col items-center">
