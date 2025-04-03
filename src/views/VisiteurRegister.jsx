@@ -6,7 +6,7 @@ import RedirectComponent from "../components/RedirectComponent.jsx";
 
 /**
  * Visiteur register page
- * @returns {JSX.Element} the form to register, or a redirection
+ * @returns {JSX.Element} the form to edit his data, or a redirection
  */
 function VisiteurRegister() {
   const [visiteurData, setVisiteurData] = useState(null);
