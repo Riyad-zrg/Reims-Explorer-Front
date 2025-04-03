@@ -13,7 +13,7 @@ function VisiteurRegister() {
   const visiteur = useContext(VisiteurContext);
   const [shouldRedirect, setShouldRedirect] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [message, setMessage] = useState();
+  const [message, setMessage] = useState("");
 
   // visiteur context, if not null redirect to /
   useEffect(() => {
@@ -45,7 +45,7 @@ function VisiteurRegister() {
   }
 
   return (
-    <section>
+    <section className="bg-white dark:bg-gray-900 min-h-screen flex flex-col items-center">
       {shouldRedirect ? (
         <RedirectComponent text={message} path="/" />
       ) : (
