@@ -4,9 +4,9 @@ import Navbar from "../home-page/Navbar.jsx";
 
 /**
  * Affiche la page de swipe avec une carte de lieu.
- * @param {Object} root0 Les propriétés du composant.
- * @param {Object} root0.lieu Les informations du lieu.
- * @param {Function} root0.onClick La fonction de gestion des clics.
+ * @param {Object} props Les propriétés du composant.
+ * @param {Object} props.lieu Les informations du lieu.
+ * @param {Function} props.onClick La fonction de gestion des clics.
  * @returns {JSX.Element} Le composant SwipePage.
  */
 export default function SwipePage({ lieu, onClick }) {
