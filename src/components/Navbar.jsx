@@ -59,7 +59,7 @@ export default function Navbar() {
           }`}
         >
           <Link
-            to="#"
+            to="/profile"
             className="relative font-black uppercase hover:text-indigo-500"
           >
             Profil
