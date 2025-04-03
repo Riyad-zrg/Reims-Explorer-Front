@@ -1,17 +1,21 @@
 import { useState, useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "wouter";
 
 /**
+ * Navbar Component
  *
+ * Displays a responsive navigation bar with a logo, menu links, and a login button.
+ * The menu toggles open/closed on small screens and closes automatically on resize if the screen width is 1024px or more.
+ * @returns {JSX.Element} A header containing the navigation menu.
  */
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isLightTheme, setIsLightTheme] = useState(false);
 
   useEffect(() => {
     /**
-     *
+     * Handles window resize event.
+     * Closes the menu if the screen width is 1024px or more.
+     * @returns {void} This function does not return anything.
      */
     function handleResize() {
       if (window.innerWidth >= 1024) {
@@ -24,51 +28,71 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 w-full h-20 bg-[#080c14] bg-opacity-90 flex items-center justify-between px-6 lg:px-12 z-50 caret-transparent">
-      <h2 className="w-24">
-        <img src="/src/assets/img/logo.png" alt="logo" className="w-full" />
-      </h2>
+    <header className="fixed top-0 left-0 w-full bg-black/50 flex items-center z-50 backdrop-blur-sm justify-between px-5">
+      <Link to="/">
+        <img
+          src="/src/assets/img/logo.png"
+          alt="logo"
+          className="w-24 h-auto"
+        />
+      </Link>
 
-      <div className="flex items-center gap-4 lg:hidden">
+      <div
+        className={`flex items-center flex-1 justify-center ${isOpen ? "flex flex-col absolute bg-black/95 w-full h-screen top-0 left-0 justify-center items-center backdrop-blur-md gap-6" : "hidden lg:flex lg:flex-row lg:gap-0"}`}
+      >
+        <nav
+          className={`flex ${isOpen ? "flex-col items-center gap-6 text-xl" : "flex-row m-auto gap-7 text-lg"}`}
+        >
+          <Link
+            to="#"
+            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+          >
+            Profil
+          </Link>
+          <Link
+            to="/exploration"
+            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+          >
+            Explorations
+          </Link>
+          <Link
+            to="#"
+            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+          >
+            Notifications
+          </Link>
+          <Link
+            to="#"
+            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+          >
+            Map
+          </Link>
+          <Link
+            to="#"
+            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+          >
+            Paramètre
+          </Link>
+        </nav>
+        {isOpen && (
+          <button className="w-32 h-12 bg-transparent border-4 border-indigo-500 outline-none rounded-md cursor-pointer text-xl text-indigo-500 font-bold transition duration-500 hover:bg-black/40 mt-6 lg:mt-0">
+            Login
+          </button>
+        )}
+      </div>
+      <div className="flex flex-row justify-between items-center gap-2">
         <button
-          className="text-white text-2xl mr-10 cursor-pointer"
+          className="block text-2xl text-white z-10 lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
         >
           ☰
         </button>
+        {!isOpen && (
+          <button className="w-32 h-12 bg-transparent hidden lg:inline border-4 border-indigo-500 outline-none rounded-md cursor-pointer text-xl text-indigo-500 font-bold transition duration-500 hover:bg-black/40">
+            Login
+          </button>
+        )}
       </div>
-
-      <nav
-        className={`absolute top-0 left-0 w-full h-screen bg-black bg-opacity-95 flex flex-col items-center justify-center gap-6 text-white text-lg transition-transform ${isOpen ? "translate-x-0" : "-translate-x-full"} lg:relative lg:flex-row lg:h-auto lg:bg-transparent lg:translate-x-0`}
-      >
-        <a
-          href="/profile"
-          className="hover:text-purple-500 transition cursor-pointer"
-        >
-          Profile
-        </a>
-        <a href="#" className="hover:text-purple-500 transition">
-          Expéditions
-        </a>
-        <a href="#" className="hover:text-purple-500 transition">
-          Notifications
-        </a>
-        <a href="#" className="hover:text-purple-500 transition">
-          Map
-        </a>
-        <a href="#" className="hover:text-purple-500 transition">
-          Paramètre
-        </a>
-        <button className="px-6 py-2 border-2 border-purple-500 text-purple-500 rounded-lg hover:bg-purple-500 hover:text-white transition">
-          Login
-        </button>
-      </nav>
-
-      <FontAwesomeIcon
-        icon={isLightTheme ? faSun : faMoon}
-        className="hidden lg:block text-white text-2xl absolute right-8"
-        onClick={() => setIsLightTheme(!isLightTheme)}
-      />
     </header>
   );
 }
