@@ -26,7 +26,7 @@ export default function ExplorationCreate() {
   }, [explorationData, navigate, setExplorationId, lieux]);
 
   return (
-    <div className="create-exploration">
+    <div>
       <Navbar />
       <section className="bg-white dark:bg-gray-900 min-h-screen flex flex-col items-center justify-center">
         <div className="flex flex-col mt-4">
