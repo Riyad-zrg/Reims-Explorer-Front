@@ -1,10 +1,10 @@
 import { useEffect, useState, useContext } from "react";
-import SwipeCardSkeleton from "../components/Swipe/SwipeCardSkeleton.jsx";
 import fetchAllLieux from "../services/api/lieux.js";
 import SwipePage from "../components/Swipe/SwipePage.jsx";
 import { ExplorationContext } from "../contexts/ExplorationContext.jsx";
 import { patchExploration } from "../services/api/explorations.js";
 import Loading from "../components/Loading.jsx";
+import SwipeComplete from "../components/Swipe/SwipeComplete.jsx";
 
 /**
  * SwipeView Component
@@ -16,6 +16,7 @@ export default function SwipeView() {
   const { explorationId, lieux, setLieux } = useContext(ExplorationContext);
 
   useEffect(() => {
+    setLieux([]);
     fetchAllLieux().then((json) => {
       setLieuxData(json.member);
     });
@@ -33,6 +34,7 @@ export default function SwipeView() {
     if (action === "like") {
       const updatedLieux = [...lieux, lieu];
       setLieux(updatedLieux);
+      console.log("Lieux ajoutés:", updatedLieux);
 
       if (explorationId) {
         console.log("Exploration ID utilisé :", explorationId);
@@ -56,6 +58,9 @@ export default function SwipeView() {
             console.error("Erreur lors de la mise à jour :", error),
           );
       }
+    } else if (action === "dislike") {
+      setCurrentIndex((prevIndex) => prevIndex + 1);
+      console.log("Lieu rejeté :", lieu["@id"]);
     }
   }
 
@@ -68,19 +73,16 @@ export default function SwipeView() {
   }
 
   const isLastLieu = currentIndex >= lieuxData.length;
-
+  const uniqueLieux = Array.from(new Set(lieux.map((a) => a["@id"]))).map(
+    (id) => {
+      return lieux.find((a) => a["@id"] === id);
+    },
+  );
+  console.log(uniqueLieux);
   return (
     <>
       {isLastLieu ? (
-        <div className="flex flex-col items-center">
-          <p>Vous avez vu tous les lieux !</p>
-          <a
-            href={`/exploration/${explorationId.split("/").pop()}`}
-            className="text-blue-500 hover:text-blue-700"
-          >
-            Visitez les étapes de votre nouvelle exploration
-          </a>
-        </div>
+        <SwipeComplete explorationId={explorationId} likedLieux={uniqueLieux} />
       ) : (
         <SwipePage lieu={lieuxData[currentIndex]} onClick={handleSwipe} />
       )}
