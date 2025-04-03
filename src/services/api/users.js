@@ -85,3 +85,25 @@ export function postVisiteur(data) {
     return response.json();
   });
 }
+
+/**
+ * Updates a Visiteur account
+ * @param {number} id User ID
+ * @param {Object} data updated user data
+ * @returns {JSX.Promise} promise of the updated user
+ */
+export function updateSelf(id, data) {
+  return fetch(`${BASE_URL}/visiteurs/${id}`, {
+    method: "PATCH",
+    credentials: "include",
+    headers: {
+      "Content-Type": "application/merge-patch+json",
+    },
+    body: JSON.stringify(data),
+  }).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Mise à jour impossible, erreur ${response.status}`);
+    }
+    return response.json();
+  });
+}
