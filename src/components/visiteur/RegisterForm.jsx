@@ -55,28 +55,77 @@ function RegisterForm({ onSubmit }) {
         <div>
           <label>Nom :</label>
           <input type="text" name="nom" required />
+        <div className="flex flex-col mb-4 w-full gap-1 relative">
+          <label className="text-lg font-semibold text-gray-900 dark:text-white">
+            Nom :
+          </label>
+          <input
+            type="text"
+            name="nom"
+            required
+            className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
+          />
         </div>
-        <div>
-          <label>Prénom :</label>
-          <input type="text" name="prenom" required />
+        <div className="flex flex-col mb-4 w-full gap-1 relative">
+          <label className="text-lg font-semibold text-gray-900 dark:text-white">
+            Prénom :
+          </label>
+          <input
+            type="text"
+            name="prenom"
+            required
+            className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
+          />
         </div>
-        <div>
-          <label>Email :</label>
-          <input type="email" name="email" required />
+        <div className="flex flex-col mb-4 w-full gap-1 relative">
+          <label className="text-lg font-semibold text-gray-900 dark:text-white">
+            Email :
+          </label>
+          <input
+            type="email"
+            name="email"
+            required
+            className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
+          />
         </div>
-        <div>
-          <label>Mot de passe :</label>
-          <input type="password" name="password" required />
+        <div className="flex flex-col mb-4 w-full gap-1 relative">
+          <label className="text-lg font-semibold text-gray-900 dark:text-white">
+            Mot de passe :
+          </label>
+          <input
+            type="password"
+            name="password"
+            required
+            className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
+          />
         </div>
-        <div>
-          <label>Valider mot de passe :</label>
-          <input type="password" name="password_bis" required />
+        <div className="flex flex-col mb-4 w-full gap-1 relative">
+          <label className="text-lg font-semibold text-gray-900 dark:text-white">
+            Valider mot de passe :
+          </label>
+          <input
+            type="password"
+            name="password_bis"
+            required
+            className="p-2 rounded border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white text-sm w-full focus:outline-none focus:border-indigo-600 focus:shadow-outline-indigo"
+          />
         </div>
-        <div className="account">
-          Déjà un compte ? &nbsp; <a href={loginURL()}> Se connecter</a>
+        <div className="flex flex-row mb-4 w-full gap-1 relative items-center">
+          <span className="text-sm text-gray-900 dark:text-white">
+            Déjà un compte ? &nbsp;
+          </span>
+          <a href={loginURL()} className="text-indigo-600 dark:text-indigo-400">
+            Se connecter
+          </a>
         </div>
-        {errorMessage && <p className={"error"}>{errorMessage}</p>}
-        <button type="submit" disabled={isLoading}>
+        {errorMessage && (
+          <p className="text-red-500 text-sm text-center">{errorMessage}</p>
+        )}
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="bg-purple-700 text-white py-3 px-6 rounded-lg transition duration-300 ease-in-out mb-4 w-full sm:w-1/3 max-w-2xl border-3 border-purple-950 hover:bg-purple-900 uppercase font-bold"
+        >
           {isLoading ? "Création en cours..." : "Créer un compte"}
         </button>
       </form>
