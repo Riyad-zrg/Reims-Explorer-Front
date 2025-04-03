@@ -1,6 +1,5 @@
 import userLogo from "../../assets/img/default-user-logo.png";
 import ProfileActions from "./ProfileActions.jsx";
-import React from "react";
 
 /**
  *
