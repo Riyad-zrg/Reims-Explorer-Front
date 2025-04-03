@@ -1,6 +1,24 @@
 import { useCallback } from "react";
 import PropTypes from "prop-types";
-import "../../assets/css/UpdateProfileForm.css";
+
+/**
+ * Convert an input date into a ISO date for the API
+ * @param {string} inputDate date from input
+ * @returns {string} the ISO date
+ */
+function formatDateForApi(inputDate) {
+  return new Date(inputDate).toISOString();
+}
+
+/**
+ * Convert a ISO date into a date that can be displayed in the input
+ * @param {string} apiDate ISO date
+ * @returns {string} the date compatible with input display
+ */
+function formatDateForInput(apiDate) {
+  const date = new Date(apiDate);
+  return date.toISOString().split("T")[0];
+}
 
 /**
  * @typedef {Object} VisiteurData
@@ -27,7 +45,7 @@ function VisiteurUpdateForm({ visiteurData, onSubmit }) {
         email: event.target.email.value,
         nom: event.target.nom.value,
         prenom: event.target.prenom.value,
-        dateNais: event.target.dateNais.value,
+        dateNais: formatDateForApi(event.target.dateNais.value),
         paysOrigine: event.target.paysOrigine.value,
         villeOrigine: event.target.villeOrigine.value,
         pseudo: event.target.pseudo.value,
@@ -81,7 +99,7 @@ function VisiteurUpdateForm({ visiteurData, onSubmit }) {
           <input
             type="date"
             name="dateNais"
-            defaultValue={visiteurData.dateNais}
+            defaultValue={formatDateForInput(visiteurData.dateNais)}
           />
         </div>
 
