@@ -22,7 +22,7 @@ function VisiteurUpdate() {
       setIsLoading(true);
       return;
     }
-    if (visiteur.visiteurData === null) {
+    if (!visiteur?.visiteurData) {
       setMessage("Vous n'êtes pas connecté");
       setShouldRedirect(true);
     }
@@ -43,12 +43,8 @@ function VisiteurUpdate() {
   }, [updateData, visiteur, visiteur?.visiteurData?.id]); // Sécurisation des dépendances
 
   if (isLoading || !visiteur) {
-    return <></>;
+    return <div>Loading</div>;
     // add a loader
-  }
-
-  if (!visiteur?.visiteurData) {
-    return null;
   }
 
   return (
