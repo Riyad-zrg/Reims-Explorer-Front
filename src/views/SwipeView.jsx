@@ -74,6 +74,12 @@ export default function SwipeView() {
       {isLastLieu ? (
         <div className="flex flex-col items-center">
           <p>Vous avez vu tous les lieux !</p>
+          <a
+            href={`/exploration/${explorationId.split("/").pop()}`}
+            className="text-blue-500 hover:text-blue-700"
+          >
+            Visitez les étapes de votre nouvelle exploration
+          </a>
         </div>
       ) : (
         <SwipePage lieu={lieuxData[currentIndex]} onClick={handleSwipe} />
