@@ -44,7 +44,7 @@ export default function MapView() {
     <MapContainer
       center={[49.253453, 4.032837]}
       zoom={13}
-      style={{ height: "100vh", width: "100vw" }}
+      style={{ height: "100vh", width: "100%" }}
     >
       <TileLayer
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
