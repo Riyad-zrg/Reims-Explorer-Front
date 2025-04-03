@@ -11,9 +11,12 @@ export const ExplorationContext = createContext();
  */
 export function ExplorationProvider({ children }) {
   const [explorationId, setExplorationId] = useState(null);
+  const [lieux, setLieux] = useState([]);
 
   return (
-    <ExplorationContext.Provider value={{ explorationId, setExplorationId }}>
+    <ExplorationContext.Provider
+      value={{ explorationId, setExplorationId, lieux, setLieux }}
+    >
       {children}
     </ExplorationContext.Provider>
   );
