@@ -1,15 +1,18 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
 
 /**
  * Navbar Component
  *
- * Displays a responsive navigation bar with a logo, menu links, and a login button.
+ * Displays a responsive navigation bar with a logo, menu links, login button, and theme toggle button.
  * The menu toggles open/closed on small screens and closes automatically on resize if the screen width is 1024px or more.
- * @returns {JSX.Element} A header containing the navigation menu.
+ * @returns {JSX.Element} A header containing the navigation menu and theme toggle.
  */
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false); // State to control menu open/close
+  const [isLightTheme, setIsLightTheme] = useState(false); // State for theme toggle
 
   useEffect(() => {
     /**
@@ -28,7 +31,11 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-black/50 flex items-center z-50 backdrop-blur-sm justify-between px-5">
+    <header
+      className={`fixed top-0 left-0 w-full ${
+        isLightTheme ? "bg-white text-black" : "bg-black/50 text-white"
+      } flex items-center z-50 backdrop-blur-sm justify-between px-5 transition-colors duration-300`}
+    >
       <Link to="/">
         <img
           src="/src/assets/img/logo.png"
@@ -38,38 +45,46 @@ export default function Navbar() {
       </Link>
 
       <div
-        className={`flex items-center flex-1 justify-center ${isOpen ? "flex flex-col absolute bg-black/95 w-full h-screen top-0 left-0 justify-center items-center backdrop-blur-md gap-6" : "hidden lg:flex lg:flex-row lg:gap-0"}`}
+        className={`flex items-center flex-1 justify-center ${
+          isOpen
+            ? "flex flex-col absolute bg-black/95 w-full h-screen top-0 left-0 justify-center items-center backdrop-blur-md gap-6"
+            : "hidden lg:flex lg:flex-row lg:gap-0"
+        }`}
       >
         <nav
-          className={`flex ${isOpen ? "flex-col items-center gap-6 text-xl" : "flex-row m-auto gap-7 text-lg"}`}
+          className={`flex ${
+            isOpen
+              ? "flex-col items-center gap-6 text-xl"
+              : "flex-row m-auto gap-7 text-lg"
+          }`}
         >
           <Link
             to="#"
-            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+            className="relative font-black uppercase hover:text-indigo-500"
           >
             Profil
           </Link>
           <Link
             to="/exploration"
-            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+            className="relative font-black uppercase hover:text-indigo-500"
           >
             Explorations
           </Link>
           <Link
             to="#"
-            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+            className="relative font-black uppercase hover:text-indigo-500"
           >
             Notifications
           </Link>
           <Link
             to="#"
-            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+            className="relative font-black uppercase hover:text-indigo-500"
           >
             Map
           </Link>
           <Link
             to="#"
-            className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
+            className="relative font-black uppercase hover:text-indigo-500"
           >
             Paramètre
           </Link>
@@ -80,18 +95,28 @@ export default function Navbar() {
           </button>
         )}
       </div>
-      <div className="flex flex-row justify-between items-center gap-2">
+
+      <div className="flex flex-row justify-between items-center gap-4">
         <button
-          className="block text-2xl text-white z-10 lg:hidden"
+          className="block text-2xl z-10 lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
         >
           ☰
         </button>
+
         {!isOpen && (
           <button className="w-32 h-12 bg-transparent hidden lg:inline border-4 border-indigo-500 outline-none rounded-md cursor-pointer text-xl text-indigo-500 font-bold transition duration-500 hover:bg-black/40">
             Login
           </button>
         )}
+
+        {/* Theme toggle button */}
+        <button
+          onClick={() => setIsLightTheme(!isLightTheme)}
+          className="text-2xl transition-transform duration-300 hover:scale-110"
+        >
+          <FontAwesomeIcon icon={isLightTheme ? faSun : faMoon} />
+        </button>
       </div>
     </header>
   );
