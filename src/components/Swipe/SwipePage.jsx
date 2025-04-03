@@ -13,8 +13,8 @@ export default function SwipePage({ lieu, onClick }) {
   return (
     <div className="h-full w-full">
       <Navbar />
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-300 dark:from-gray-800 dark:to-gray-900">
-        <div className="w-full max-w-2xl p-4 mt-8">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-gray-100 to-gray-300 dark:from-gray-800 dark:to-gray-900">
+        <div className="flex flex-col items-center justify-center w-full max-w-2xl p-4 mt-[80px] md:mt-[80px] lg:mt-[60px] xl:mt-[80px]">
           {lieu ? (
             <SwipeCard lieu={lieu} onClick={onClick} />
           ) : (
