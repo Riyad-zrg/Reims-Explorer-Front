@@ -44,16 +44,6 @@ export function getExplorationDetails(id) {
 }
 
 /**
- * Extracts the ID from a selection
- * @param {string} selection The selection
- * @returns {number} - The extracted ID
- */
-export function getId(selection) {
-  const parts = selection.split("/");
-  return parseInt(parts.at(-1), 10);
-}
-
-/**
  * Fetches details of a specific enseigne by its ID.
  * @param {string} id The ID of the enseigne to retrieve.
  * @returns {Promise<Object>} A promise resolving to the enseigne details.

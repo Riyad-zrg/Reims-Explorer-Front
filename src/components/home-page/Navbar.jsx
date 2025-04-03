@@ -62,7 +62,7 @@ export default function Navbar() {
             Notifications
           </Link>
           <Link
-            to="#"
+            to="/map"
             className="relative text-white font-black uppercase hover:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:w-full after:h-0.5 after:bg-indigo-500 after:rounded after:bottom-[-6px] after:origin-right after:scale-x-0 after:transition-transform after:duration-500"
           >
             Map
