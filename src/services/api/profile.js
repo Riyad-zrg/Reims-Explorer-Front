@@ -26,18 +26,17 @@ export function fetchProfile() {
 
 /**
  * Updates the logged-in user's profile information.
+ * @param id
  * @param {Object} data The profile data to update.
  * @returns {Promise<Object>} An object containing the updated profile data.
  * @throws {Error} If the request fails.
  */
-export function updateProfile(data) {
-  return fetch(`${BASE_URL}/myAccount`, {
+export function updateProfile(id, data) {
+  return fetch(`${BASE_URL}/visiteurs/${id}`, {
     method: "PATCH",
-    headers: {
-      "Content-Type": "application/merge-patch+json",
-    },
-    body: JSON.stringify(data),
+    headers: { "Content-Type": "application/merge-patch+json" },
     credentials: "include",
+    body: JSON.stringify(data),
   }).then((response) => {
     if (!response.ok) {
       throw new Error("Error while updating user profile");

@@ -1,23 +1,31 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 
 /**
- * ProfileEdit Component
  *
- * A form to edit the user's profile information.
- * @param {Object} props
- * @param {Function} props.onSave A callback function that will be called when the profile is saved.
- * @param {Function} props.onCancel A callback function that will be called when the edit action is canceled.
- * @returns {JSX.Element} The ProfileEdit component.
+ * @param root0
+ * @param root0.initialUsername
+ * @param root0.initialBio
+ * @param root0.onSave
+ * @param root0.onCancel
  */
-function ProfileEdit(props) {
+function ProfileEdit({ initialUsername, initialBio, onSave, onCancel }) {
   const [username, setUsername] = useState("");
   const [bio, setBio] = useState("");
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    setUsername(initialUsername || "");
+    setBio(initialBio || "");
+  }, [initialUsername, initialBio]);
+
+  /**
+   *
+   * @param e
+   */
+  function handleSubmit(e) {
     e.preventDefault();
-    props.onSave({ username, bio });
-  };
+    onSave({ pseudo: username, description: bio });
+  }
 
   return (
     <div className="w-full max-w-4xl bg-white p-6 rounded-lg shadow-lg mt-8 mx-auto dark:bg-gray-800">
@@ -69,7 +77,7 @@ function ProfileEdit(props) {
           </button>
           <button
             type="button"
-            onClick={props.onCancel}
+            onClick={onCancel}
             className="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-full"
           >
             Annuler
@@ -81,6 +89,8 @@ function ProfileEdit(props) {
 }
 
 ProfileEdit.propTypes = {
+  initialUsername: PropTypes.string,
+  initialBio: PropTypes.string,
   onSave: PropTypes.func.isRequired,
   onCancel: PropTypes.func.isRequired,
 };
