@@ -39,6 +39,19 @@ export function updateProfile(id, data) {
     body: JSON.stringify(data),
   }).then((response) => {
     if (!response.ok) {
+      if (response.status === 422) {
+        return response.json().then((errJson) => {
+          if (errJson && Array.isArray(errJson.violations)) {
+            const pseudoViolation = errJson.violations.find(
+              (violation) => violation.propertyPath === "pseudo",
+            );
+            if (pseudoViolation) {
+              throw new Error("Ce pseudo est déjà pris !");
+            }
+          }
+          throw new Error("Erreur de validation.");
+        });
+      }
       throw new Error("Error while updating user profile");
     }
     return response.json();
