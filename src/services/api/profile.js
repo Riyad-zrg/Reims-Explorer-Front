@@ -1,27 +1,34 @@
+import { loginURL } from "./users"; // Import loginURL from users.js
 const BASE_URL = import.meta.env.VITE_API_URL;
 
 /**
- * Récupère les informations du profil de l'utilisateur connecté.
- * @returns {Promise<Object>} Un objet contenant les données du profil.
- * @throws {Error} En cas d'échec de la requête.
+ * Fetches the logged-in user's profile information.
+ * Redirects to the login page if the user is not authenticated.
+ * @returns {Promise<Object>} An object containing the profile data.
+ * @throws {Error} If the request fails.
  */
 export function fetchProfile() {
   return fetch(`${BASE_URL}/myAccount`, {
     method: "GET",
     credentials: "include",
   }).then((response) => {
+    if (response.status === 401) {
+      // Not logged in => redirect to login page
+      window.location.href = loginURL();
+      return null; // Prevent further processing
+    }
     if (!response.ok) {
-      throw new Error("Erreur lors de la récupération du profil utilisateur");
+      throw new Error("Error while fetching user profile");
     }
     return response.json();
   });
 }
 
 /**
- * Met à jour les informations du profil utilisateur.
- * @param {Object} data Les données à mettre à jour.
- * @returns {Promise<Object>} Un objet contenant les données mises à jour.
- * @throws {Error} En cas d'échec de la requête.
+ * Updates the logged-in user's profile information.
+ * @param {Object} data The profile data to update.
+ * @returns {Promise<Object>} An object containing the updated profile data.
+ * @throws {Error} If the request fails.
  */
 export function updateProfile(data) {
   return fetch(`${BASE_URL}/myAccount`, {
@@ -33,7 +40,7 @@ export function updateProfile(data) {
     credentials: "include",
   }).then((response) => {
     if (!response.ok) {
-      throw new Error("Erreur lors de la mise à jour du profil");
+      throw new Error("Error while updating user profile");
     }
     return response.json();
   });
