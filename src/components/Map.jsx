@@ -47,11 +47,12 @@ function Map({ lieux, height = 300 }) {
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       />
-      {lieux.map((lieu, index) => (
-        <Marker key={index} position={[lieu.latitude, lieu.longitude]}>
-          <Popup>{lieu.nom}</Popup>
-        </Marker>
-      ))}
+      {Array.isArray(lieux) &&
+        lieux.map((lieu, index) => (
+          <Marker key={index} position={[lieu.latitude, lieu.longitude]}>
+            <Popup>{lieu.nom}</Popup>
+          </Marker>
+        ))}
     </MapContainer>
   );
 }
