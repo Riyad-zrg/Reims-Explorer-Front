@@ -24,7 +24,14 @@ function Profile() {
   useEffect(() => {
     fetchProfile()
       .then((data) => {
-        setProfileData(data);
+        setProfileData({
+          ...data,
+          expeditionsCount: data.expeditionsCount ?? 0,
+          kmTraveled: data.kmTraveled ?? 0,
+          placesVisited: data.placesVisitedData
+            ? data.placesVisitedData.length
+            : 0,
+        });
         setLoading(false);
       })
       .catch((err) => {
@@ -38,7 +45,14 @@ function Profile() {
    * @param updatedProfile
    */
   function handleProfileUpdate(updatedProfile) {
-    setProfileData(updatedProfile);
+    setProfileData({
+      ...updatedProfile,
+      expeditionsCount: updatedProfile.expeditionsCount ?? 0,
+      kmTraveled: updatedProfile.kmTraveled ?? 0,
+      placesVisited: updatedProfile.placesVisitedData
+        ? updatedProfile.placesVisitedData.length
+        : 0,
+    });
   }
 
   /**
@@ -87,7 +101,7 @@ function Profile() {
         </div>
         <div className="flex justify-center mt-12 px-4 w-full">
           <Map
-            lieux={profileData.placesVisitedData}
+            lieux={profileData.placesVisitedData || []}
             height={500}
             className="w-full rounded-lg shadow-lg dark:bg-gray-800"
           />
