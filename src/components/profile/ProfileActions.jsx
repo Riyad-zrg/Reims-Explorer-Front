@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import ProfileEdit from "./ProfileEdit.jsx";
 import PropTypes from "prop-types";
+import { updateProfile } from "../../services/api/profile.js";
 
 /**
  * ProfileActions Component
@@ -10,17 +11,21 @@ import PropTypes from "prop-types";
  * If the user clicks the "Save" button in the edit form, the profile is saved.
  * A "Logout" button is also available to log out of the application.
  * @param {Object} props
+ * @param {Object} props.profile
  * @param {Function} props.onLogoutClick A callback function that will be called when the logout button is clicked.
+ * @param {Function} props.onProfileUpdate A callback function that will be called when the profile has been updated.
  * @returns {JSX.Element} A set of buttons for editing the profile and logging out.
  */
-function ProfileActions({ onLogoutClick }) {
+function ProfileActions({ profile, onLogoutClick, onProfileUpdate }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [error, setError] = useState(null);
 
   /**
    *
    */
   function handleEditClick() {
     setIsEditing(true);
+    setError(null);
   }
 
   /**
@@ -35,14 +40,28 @@ function ProfileActions({ onLogoutClick }) {
    * @param newProfileData
    */
   function handleSaveProfile(newProfileData) {
-    console.log("Profile saved:", newProfileData);
-    setIsEditing(false);
+    updateProfile(profile.id, newProfileData)
+      .then((updated) => {
+        onProfileUpdate(updated);
+        setIsEditing(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+      });
   }
 
   return (
     <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-4 mt-6">
       {isEditing ? (
-        <ProfileEdit onSave={handleSaveProfile} onCancel={handleCancelEdit} />
+        <>
+          {error && <p className="text-red-500">{error}</p>}
+          <ProfileEdit
+            initialUsername={profile.pseudo}
+            initialBio={profile.description}
+            onSave={handleSaveProfile}
+            onCancel={handleCancelEdit}
+          />
+        </>
       ) : (
         <>
           <button
@@ -64,7 +83,13 @@ function ProfileActions({ onLogoutClick }) {
 }
 
 ProfileActions.propTypes = {
+  profile: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    pseudo: PropTypes.string,
+    description: PropTypes.string,
+  }).isRequired,
   onLogoutClick: PropTypes.func.isRequired,
+  onProfileUpdate: PropTypes.func.isRequired,
 };
 
 export default ProfileActions;

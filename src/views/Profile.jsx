@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchProfile } from "../services/api/profile";
+import { logoutURL } from "../services/api/users";
 import Navbar from "../components/Navbar";
 import UserInfoCard from "../components/profile/UserInfoCard.jsx";
 import Map from "../components/Map";
@@ -32,6 +33,21 @@ function Profile() {
       });
   }, []);
 
+  /**
+   *
+   * @param updatedProfile
+   */
+  function handleProfileUpdate(updatedProfile) {
+    setProfileData(updatedProfile);
+  }
+
+  /**
+   *
+   */
+  function handleLogout() {
+    window.location.href = logoutURL();
+  }
+
   let content;
 
   if (loading) {
@@ -47,7 +63,11 @@ function Profile() {
   } else {
     content = (
       <>
-        <UserInfoCard profile={profileData} />
+        <UserInfoCard
+          profile={profileData}
+          onLogoutClick={handleLogout}
+          onProfileUpdate={handleProfileUpdate}
+        />
         <div className="mt-8 flex flex-col sm:flex-row flex-wrap justify-center gap-6">
           <AnimatedNumberCard
             number={profileData.expeditionsCount}
