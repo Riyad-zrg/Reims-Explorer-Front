@@ -45,7 +45,7 @@ function ProfileEdit({ initialUsername, initialBio, onSave, onCancel }) {
             type="text"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
-            className="w-full p-3 border border-gray-600 rounded-md text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-600 rounded-md text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 caret-black dark:caret-white"
             placeholder="Entrez votre nom d'utilisateur"
             required
           />
@@ -62,7 +62,7 @@ function ProfileEdit({ initialUsername, initialBio, onSave, onCancel }) {
             id="bio"
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full p-3 border border-gray-600 rounded-md text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full p-3 border border-gray-600 rounded-md text-black dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 caret-black dark:caret-white"
             placeholder="Entrez votre bio"
             rows="4"
           />
