@@ -36,7 +36,7 @@ export function getUserDetails(id) {
  */
 export function getMyAccount() {
   return fetch(`${BASE_URL}/myAccount`, {
-    credentials: "include", // Permet de transmettre les cookies de session
+    credentials: "include",
   }).then((response) => {
     if (response.status === 401) {
       return null;
