@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import Navbar from "../home-page/Navbar.jsx";
+import Navbar from "../Navbar.jsx";
 
 /**
  * SwipeComplete component displays a summary of an exploration session.

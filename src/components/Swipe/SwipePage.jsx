@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import SwipeCard from "./SwipeCard.jsx";
-import Navbar from "../home-page/Navbar.jsx";
+import Navbar from "../Navbar.jsx";
 
 /**
  * Affiche la page de swipe avec une carte de lieu.

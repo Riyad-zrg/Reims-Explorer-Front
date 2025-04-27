@@ -1,5 +1,5 @@
 import MapComponent from "../components/MapComponent.jsx";
-import Navbar from "../components/home-page/Navbar.jsx";
+import Navbar from "../components/Navbar.jsx";
 
 /**
  * MapView component to display the map and navbar.
