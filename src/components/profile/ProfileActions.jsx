@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import ProfileEdit from "./ProfileEdit.jsx";
 import PropTypes from "prop-types";
 import { updateProfile } from "../../services/api/profile.js";
+import { logoutURL, loginURL } from "../../services/api/users.js";
 
 /**
  * ProfileActions Component
@@ -16,7 +17,7 @@ import { updateProfile } from "../../services/api/profile.js";
  * @param {Function} props.onProfileUpdate A callback function that will be called when the profile has been updated.
  * @returns {JSX.Element} A set of buttons for editing the profile and logging out.
  */
-function ProfileActions({ profile, onLogoutClick, onProfileUpdate }) {
+function ProfileActions({ profile, onProfileUpdate }) {
   const [isEditing, setIsEditing] = useState(false);
   const [error, setError] = useState(null);
 
@@ -50,6 +51,21 @@ function ProfileActions({ profile, onLogoutClick, onProfileUpdate }) {
       });
   }
 
+  /**
+   *
+   */
+  async function handleLogout() {
+    try {
+      await fetch(logoutURL(), {
+        method: "GET",
+        credentials: "include",
+      });
+      window.location.href = loginURL();
+    } catch (error) {
+      console.error("Erreur lors de la déconnexion :", error);
+    }
+  }
+
   return (
     <div className="flex flex-col sm:flex-row justify-center sm:justify-start gap-4 mt-6">
       {isEditing ? (
@@ -71,7 +87,7 @@ function ProfileActions({ profile, onLogoutClick, onProfileUpdate }) {
             Modifier le profil
           </button>
           <button
-            onClick={onLogoutClick}
+            onClick={handleLogout}
             className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-full"
           >
             Se déconnecter
@@ -88,7 +104,6 @@ ProfileActions.propTypes = {
     pseudo: PropTypes.string,
     description: PropTypes.string,
   }).isRequired,
-  onLogoutClick: PropTypes.func.isRequired,
   onProfileUpdate: PropTypes.func.isRequired,
 };
 

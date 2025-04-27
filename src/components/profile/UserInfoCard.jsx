@@ -9,7 +9,7 @@ import PropTypes from "prop-types";
  * @param root0.onLogoutClick
  * @param root0.onProfileUpdate
  */
-function UserInfoCard({ profile, onLogoutClick, onProfileUpdate }) {
+function UserInfoCard({ profile, onProfileUpdate }) {
   return (
     <div className="bg-white p-6 rounded-lg w-full max-w-4xl dark:bg-gray-800 dark:shadow-lg shadow-none">
       <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
@@ -27,11 +27,7 @@ function UserInfoCard({ profile, onLogoutClick, onProfileUpdate }) {
           </p>
         </div>
       </div>
-      <ProfileActions
-        profile={profile}
-        onLogoutClick={onLogoutClick}
-        onProfileUpdate={onProfileUpdate}
-      />
+      <ProfileActions profile={profile} onProfileUpdate={onProfileUpdate} />
     </div>
   );
 }
@@ -42,7 +38,6 @@ UserInfoCard.propTypes = {
     pseudo: PropTypes.string.isRequired,
     description: PropTypes.string,
   }).isRequired,
-  onLogoutClick: PropTypes.func.isRequired,
   onProfileUpdate: PropTypes.func.isRequired,
 };
 
