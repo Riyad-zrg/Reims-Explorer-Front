@@ -3,7 +3,7 @@ import { useEffect, useState, useContext } from "react";
 import { postExploration } from "../services/api/explorations.js";
 import { useLocation } from "wouter";
 import { ExplorationContext } from "../contexts/ExplorationContext.jsx";
-import Navbar from "../components/home-page/Navbar.jsx";
+import Navbar from "../components/Navbar.jsx";
 
 /**
  * ExplorationCreate Component
